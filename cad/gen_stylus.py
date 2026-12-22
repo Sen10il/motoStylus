@@ -10,6 +10,8 @@ sys.dont_write_bytecode = True
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from sclib import Script
 
+TIP_OUT = 8.5   # mm of tip that shows in front of the nose. ASSUMED until a tip is measured
+
 def params(S):
     P = S.param
     # measured by Scotty 2026-12-22
@@ -33,7 +35,7 @@ def params(S):
     # catch
     P("sG", "44 mm", "Station of the catch groove"); P("GrR", "2.7 mm", "Catch groove radius"); P("GrD", "0.9 mm", "Catch groove depth")
     # thumb grip and stripe
-    P("sT", "59.5 mm", "Station of the first thumb scallop"); P("GripP", "3.4 mm", "Scallop pitch"); P("GripR", "2.2 mm", "Scallop radius"); P("GripD", "0.7 mm", "Scallop depth")
+    P("sT", "59 mm", "Station of the first thumb scallop"); P("GripP", "4 mm", "Scallop pitch"); P("GripR", "2.2 mm", "Scallop radius"); P("GripD", "0.7 mm", "Scallop depth")
     P("StrA", "60 mm", "Stripe start"); P("StrB", "78 mm", "Stripe end"); P("StrW", "2.4 mm", "Stripe width"); P("StrD", "1.2 mm", "Stripe depth")
     P("RO", "Rc+tO"); P("OX", f"X0+RO*sin({A('sO')})", "Ring centre X"); P("OY", f"-Rc+RO*cos({A('sO')})", "Ring centre Y"); P("Rot", f"-1*({A('sO')})", "Ring frame angle")
 
@@ -51,7 +53,7 @@ def shell_outline(S, name, d, s0, s1, offset):
     a = S.arc(edge(f"(RU+{d})", "", s0), edge(f"(RU+{d})", "", m), edge(f"(RU+{d})", "", s1)); b = S.arc(edge(f"(RL-{d})", "-1*", s0), edge(f"(RL-{d})", "-1*", m), edge(f"(RL-{d})", "-1*", s1))
     S.line(f"{a}.end", f"{b}.end"); S.line(f"{b}.start", f"{a}.start"); S.end()
 
-def holder(S):
+def holder(S, bump=True):
     ev = S.ev; H = ["Holder"]; zb, zt = ev("Zb"), ev("Zt")
     up = lambda d, s, z: [*S.pt(edge(f"(RU+{d})", "", s)), z]; lo = lambda d, s, z: [*S.pt(edge(f"(RL-{d})", "-1*", s)), z]
     d = "(Fit+Wall)"; f = "(Fit+Wall+FlOut)"; s0, s1 = "(sH0-3 mm)", "(sH1+3 mm)"; zf = zb+ev("FlT+FlOut-0.4 mm")
@@ -72,11 +74,13 @@ def holder(S):
         i, o, c = f"({g}LeafW/2)", f"({g}(LeafW/2+SlotW))", f"({g}(LeafW/2+SlotW/2))"
         x = S.arc(mid(a, i), mid(m, i), mid(b, i)); y = S.arc(mid(a, o), mid(m, o), mid(b, o)); S.arc(f"{x}.start", mid(f"({a}-SlotW/2)", c), f"{y}.start"); S.line(f"{x}.end", f"{y}.end")
     S.end(); S.cmd("solid.extrude", sketch="Leaf slots", distance="LeafT+3 mm", operation="cut", targets=H, name="Leaf slots cut")
+    fx = lambda s, t, z: [*S.pt(mid(str(s), f"({t})")), z]
+    S.cmd("solid.chamfer", edges=[fx(40, "LeafW/2", zt), fx(40, "LeafW/2+SlotW", zt), fx(40, "0-LeafW/2", zt), fx(40, "0-(LeafW/2+SlotW)", zt)], distance="0.4 mm", body="Holder", name="Leaf slot edges")
     # bump under the leaf
     g = ev(A("sG-Seat")); c = mid("(sG-Seat)", "0 mm"); zt0 = "(PenT/2-Bump)"; k = "sqrt(BumpR^2-(BumpR-(Zc+0.5 mm-(PenT/2-Bump)))^2)"
-    S.sketch("Catch bump", plane={"origin": [c[0], c[1], "0 mm"], "x_dir": [math.cos(g), -math.sin(g), 0], "y_dir": [0, 0, 1]})
-    q = S.arc([f"0-{k}", "Zc+0.5 mm"], ["0*Zc", zt0], [k, "Zc+0.5 mm"]); S.line(f"{q}.end", f"{q}.start"); S.end()
-    S.cmd("solid.extrude", sketch="Catch bump", distance="LeafW-0.8 mm", direction="symmetric", operation="join", targets=H, name="Catch bump body")
+    if bump: S.sketch("Catch bump", plane={"origin": [c[0], c[1], "0 mm"], "x_dir": [math.cos(g), -math.sin(g), 0], "y_dir": [0, 0, 1]})
+    if bump: q = S.arc([f"0-{k}", "Zc+0.5 mm"], ["0*Zc", zt0], [k, "Zc+0.5 mm"]); S.line(f"{q}.end", f"{q}.start"); S.end()
+    if bump: S.cmd("solid.extrude", sketch="Catch bump", distance="LeafW-0.8 mm", direction="symmetric", operation="join", targets=H, name="Catch bump body")
     # socket for the thumb tab
     c = mid("sTab", "0 mm"); S.cmd("solid.hole", position=[c[0], c[1], "Zt"], direction=[0, 0, -1], diameter="3.2 mm", depth="2.3 mm", name="Tab socket")
 
@@ -161,10 +165,20 @@ def stylus(S):
     S.sketch("Catch groove", plane={"origin": [c[0], c[1], "0 mm"], "x_dir": [math.cos(g), -math.sin(g), 0], "y_dir": [0, 0, 1]})
     S.circle(["0*GrR", "PenT/2-GrD+GrR"], "GrR"); S.end()
     S.cmd("solid.extrude", sketch="Catch groove", distance="20 mm", direction="symmetric", operation="cut", targets=["Stylus"], name="Catch groove cut")
+    w = math.sqrt(ev("GrR")**2-(ev("GrR")-ev("GrD"))**2)
+    S.cmd("solid.fillet", edges=[[c0+k*w*v for c0, v in zip([*S.pt(c), h], [math.cos(g), -math.sin(g), 0])] for k in (-1, 1)], radius="0.5 mm", tangent_chain=False, name="Catch groove rounds")
     # ---- thumb grip: five shallow scallops
     S.sketch("Thumb grip")
     for k in range(5): S.circle(list(edge("(RU+GripR-GripD)", "", f"(sT+{k}*GripP)")), "GripR")
     S.end(); S.cmd("solid.extrude", sketch="Thumb grip", distance="PenT+2 mm", direction="symmetric", operation="cut", targets=["Stylus"], name="Thumb grip cut")
+    pk = []
+    for k in range(5):      # where each scallop meets the edge of the pen
+        s0 = ev("sT")+k*ev("GripP"); cc = S.pt(edge("(RU+GripR-GripD)", "", str(s0)))
+        for sg in (-1, 1):
+            f = lambda s: math.dist(S.pt(U(str(s))), cc)-ev("GripR"); lo_, hi_ = s0, s0+sg*3.0
+            for _ in range(50): m_ = (lo_+hi_)/2; lo_, hi_ = (m_, hi_) if f(m_) < 0 else (lo_, m_)
+            pk.append(top(U(str(lo_)), 0))
+    S.cmd("solid.fillet", edges=pk, radius="0.4 mm", tangent_chain=False, name="Thumb grip rounds")
     # ---- stripe: a groove on the front for a separate yellow inlay
     stripe(S, "Stripe groove", "0 mm"); S.cmd("solid.extrude", sketch="Stripe groove", distance="StrD", direction="negative", operation="cut", targets=["Stylus"], name="Stripe groove cut")
     return S
@@ -178,6 +192,15 @@ def inlay(S):
     stripe(S, "Stripe inlay", "0.1 mm")
     S.cmd("solid.extrude", sketch="Stripe inlay", distance="StrD", direction="negative", operation="new", name="Stripe inlay body", body_name="Stripe")
 
+def refs(S):
+    """Bought parts, for checks and pictures only: the silicone tip and the M4 x 16 stud."""
+    a = S.ev(A("sN")); X = [math.cos(a), -math.sin(a), 0]; n = S.pt(mid("sN", "0 mm")); at = lambda d: [n[0]+d*X[0], n[1]+d*X[1], 0]
+    r = S.ev("TipOD")/2
+    S.cmd("solid.cylinder", base=at(-(TIP_OUT-r)), axis=X, radius=r, height=TIP_OUT-r+S.ev("TipIn"), operation="new", name="Tip skirt (ref)", body_name="Tip (ref)")
+    S.cmd("solid.sphere", center=at(-(TIP_OUT-r)), radius=r, operation="join", targets=["Tip (ref)"], name="Tip dome (ref)")
+    S.cmd("solid.cylinder", base=at(-0.5), axis=X, radius=2, height=5.5, operation="cut", targets=["Tip (ref)"], name="Tip bore (ref)")
+    S.cmd("solid.cylinder", base=at(-0.5), axis=X, radius=1.75, height=16, operation="new", name="M4 stud (ref)", body_name="Stud (ref)")
+
 def tipend(g, sg):         # outermost point of a rounded ring end
     k = f"(Rot+{g})"; d = "RingT/2"; r = "(RingR+RingT/2)"
     s1, s2 = ("+", "-") if sg < 0 else ("-", "+")
@@ -185,6 +208,7 @@ def tipend(g, sg):         # outermost point of a rounded ring end
 
 if __name__ == "__main__":
     S = Script(); what = sys.argv[1]; params(S); holder_params(S)
-    if what in ("stylus", "all"): stylus(S); inlay(S)
-    if what in ("holder", "all"): holder(S); tab(S)
+    if what in ("stylus", "all", "path"): stylus(S); inlay(S)
+    if what in ("holder", "all", "path"): holder(S, bump=what != "path"); tab(S)     # path: no bump, to check the rest of the way in
+    if what in ("all", "path"): refs(S)
     S.dump(sys.argv[2])
