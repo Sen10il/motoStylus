@@ -3,6 +3,8 @@ concepts/out/
 concepts/sdf
 concepts/fonts/
 # Never commit keys or local settings
+cad/out/
+__pycache__/
 *.pem
 *.key
 .env*
