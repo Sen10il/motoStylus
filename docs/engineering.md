@@ -46,3 +46,5 @@ The tape area is 12.6 cm². At the 85 kPa that [3M suggests for dynamic loads](h
 2. Put `Barlow-Regular`, `Barlow-SemiBold`, `BarlowCondensed-Medium` and `BarlowCondensed-SemiBold` (`.ttf`, from [Google Fonts](https://fonts.google.com/?query=barlow)) in `concepts/fonts/`.
 3. Run `concepts/all.sh`.
 4. Copy the finished pictures from `concepts/out/` to `docs/images/`.
+
+`docs/images/social-preview.png` is the picture shown when the repo link is shared. GitHub does not read it from here: upload it by hand under Settings > General > Social preview.

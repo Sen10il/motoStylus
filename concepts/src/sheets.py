@@ -89,6 +89,14 @@ def release():
         if i: d.line([(x-25,40),(x-25,1080)],fill=LINE,width=2)
     d.text((26,1050),'Drawn, not built or tested yet.',font=B(32),fill=MUT)
     im.save(O+'release-ring.png',optimize=True)
+def social():
+    """GitHub social preview: 1280 x 640, key content at least 40 px from the edges."""
+    W,H=1280,640; im=Image.new('RGB',(W,H),BG); d=ImageDraw.Draw(im)
+    d.text((48,24),'MOTO STYLUS',font=HB(104),fill=INK); d.rectangle([50,140,170,147],fill=YEL)
+    x=W-48; d.text((x,52),'Stays on your finger.',font=HM(44),fill=INK,anchor='ra'); d.text((x,100),'Lets go when it has to.',font=HM(44),fill=INK,anchor='ra')
+    for i in range(4):
+        h=Image.open(f'{O}h{i}.ppm').crop((150,40,970,1185)).resize((287,401),Image.LANCZOS); im.paste(h,(48+i*299,188))
+    im.save(O+'social-preview.png',optimize=True)
 if __name__=='__main__':
     for i in range(4): sheet(i)
-    overview(); pair(); banner(); release()
+    overview(); pair(); banner(); release(); social()
