@@ -1,0 +1,8 @@
+# Built by concepts/all.sh; the finished pictures live in docs/images
+concepts/out/
+concepts/sdf
+concepts/fonts/
+# Never commit keys or local settings
+*.pem
+*.key
+.env*

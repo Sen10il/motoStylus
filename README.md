@@ -1,0 +1,70 @@
+# Moto Stylus
+
+**A stylus for using a phone map in thick motorcycle gloves. It clips to the bike, hangs off one finger, and is designed to let go of you the moment it gets in the way.**
+
+![Four stylus concepts, each shown loose and parked in its holder](docs/images/banner.png)
+
+These are four possible shapes for the same small object. None of them has won yet.
+
+## Why make one?
+
+Touch screens don't notice thick gloves, and you can't take a glove off at 100 km/h. A stylus fixes that, until you're holding it and the road does something unexpected. Then you have two bad choices: drop it, or fumble for the throttle with a pen in your hand.
+
+So this one hangs on a finger. Pull it from its holder, tap the map, and if you're caught out you just grab the throttle. The stylus stays with you, and you can put it away once things are calm.
+
+It will be 3D printed for two Husqvarna motorcycles, a *Vitpilen* and a *Svartpilen*. Those are Swedish for "white arrow" and "black arrow".
+
+## The important part: it has to let go
+
+A ring around your finger is handy right up until the stylus twists and catches on something. Then it's holding your hand back at the exact moment you need the throttle. That could hurt a finger, or cost the second you needed to get the bike back under control.
+
+So the ring is being designed to fail, on purpose and in a chosen place.
+
+![Three steps: the ring holds a gloved finger, a thin spot bends when it snags, and the finger comes free](docs/images/release-ring.png)
+
+- **It stays with you.** The ring keeps the stylus on your finger, so your hand can go straight back to the throttle.
+- **It's never a closed loop.** The ring has a gap, so there's always a way out.
+- **It gives way in a planned spot.** A thin section bends under a hard pull, opens the gap and frees your finger. Normal use shouldn't set it off.
+- **It should go home without looking.** A round shank would drop into the holder at any angle, so your eyes can stay on the road.
+
+The tricky bit is the number in the middle: strong enough that it never lets go by accident, weak enough that it always lets go in time. Finding it will take a lot of deliberate breaking. [How the safety features will be tested](docs/safety.md)
+
+## The four shapes
+
+| | The idea | What I like | The catch |
+|---|---|---|---|
+| **[A · Pilen](docs/concepts.md#a--pilen)** | A flat arrow with a yellow line round its edge | Slim, simple and strong | Closed ring |
+| **[B · Halo](docs/concepts.md#b--halo)** | A round bar and a round ring | Goes back in at any angle | Bulky holder, closed ring |
+| **[C · Karambit](docs/concepts.md#c--karambit)** | A curved handle in a matching sheath | The best looking, and a great holder | Closed ring, only fits one way round |
+| **[D · Skelett](docs/concepts.md#d--skelett)** | An open frame with a hook for a ring | The open ring slips off if it catches | Could slip off by accident |
+
+The final design will probably borrow from several: the curve of C, the any-angle fit of B and the open ring of D.
+
+## Old ideas in a new object
+
+Almost nothing here is new, which is half the fun.
+
+- **Rings on handles are ancient.** Harvard has a [bronze knife with a ring at the end of its handle](https://harvardartmuseums.org/collections/object/200840) from China, made somewhere between the 13th and 8th centuries BCE.
+- **The curved one borrows from a farm tool.** The [karambit](https://en.wikipedia.org/wiki/Karambit) is a small curved knife usually traced to the Minangkabau people of West Sumatra. It's thought to have started out in the fields, and many have a ring for a finger.
+- **Lizards got to the breakaway part first.** Many can [shed their tail at a built-in weak point](https://pmc.ncbi.nlm.nih.gov/articles/PMC6904483/) when something grabs it. Lose a small part, keep the animal. That's exactly the bargain this ring is meant to make.
+
+## Where it's up to
+
+- [x] Work out what it has to do
+- [x] Draw four shapes to scale
+- [ ] Check that the tip still works through a plastic handle and a glove
+- [ ] Choose a shape, or a mix
+- [ ] Print test rings and pull them until they open
+- [ ] Try it on a parked bike, then on the road
+
+Everything pictured is a computer drawing. **Nothing has been printed or tested yet**, so please don't treat any of it as proven safety gear.
+
+The phone stays in a fixed mount, and the stylus is only for brief taps. [New Zealand's phone rules](https://www.nzta.govt.nz/safety/driving-safely/driver-distraction/using-mobile-phones-while-driving) still apply.
+
+## Which one would you pick?
+
+I'd love to know, especially if you have a reason I haven't thought of. Tell me directly, or [leave a note here](https://github.com/Sen10il/motoStylus/issues).
+
+---
+
+**More detail:** [the four concepts](docs/concepts.md) · [safety features](docs/safety.md) · [design brief](docs/brief.md) · [engineering notes](docs/engineering.md)
