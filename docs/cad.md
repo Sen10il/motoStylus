@@ -70,7 +70,7 @@ A split collet was considered and dropped. With a 6 mm tip there is only about 1
 Known limits:
 
 - The ring bore can't go down to 25 mm without redrawing the flex section.
-- A few edges are still square: inside the holder mouth, the end of the leaf, the stripe groove and the holder's tape face.
+- A few edges are still square: the rim of the tip pocket, inside the holder mouth, the end of the leaf, the stripe groove and the holder's tape face.
 - The wide floor inside the holder prints as a 12 mm bridge. Expect it to sag a little.
 
 ## Sizes to confirm

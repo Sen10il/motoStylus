@@ -156,8 +156,6 @@ def stylus(S, plain=False):
     # ---- tip lock: a counterbored hole from the nose. An M4 stud cuts its thread in the narrow part; the tip's skirt sits in the pocket
     a = ev(A("sN")); ax = [math.cos(a), -math.sin(a), 0]; n = S.pt(mid("sN", "0 mm"))
     S.cmd("solid.hole", position=[f"{mid('sN','0 mm')[0]}", f"{mid('sN','0 mm')[1]}", "0 mm"], direction=ax, diameter="StudD", depth="StudL", type="counterbore", cb_diameter="PocketD", cb_depth="TipIn", name="Tip lock")
-    rim = [n[0]+ax[1]*ev("PocketD")/2, n[1]-ax[0]*ev("PocketD")/2, 0]
-    S.cmd("solid.chamfer", edges=[rim], distance="0.12 mm", name="Pocket lead-in")   # small, so it still fits when TipOD changes
     # a small hole from the back into the end of the stud hole, so copper tape or a wire can touch the metal stud
     q = "sN+StudL-2.5 mm"
     S.cmd("solid.hole", position=[f"{mid('sN','0 mm')[0]}+(StudL-2.5 mm)*{ax[0]:.6f}", f"{mid('sN','0 mm')[1]}+(StudL-2.5 mm)*{ax[1]:.6f}", "-PenT/2"], direction=[0, 0, 1], diameter="2.2 mm", depth="PenT/2", name="Contact hole")
