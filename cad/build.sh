@@ -1,6 +1,6 @@
 #!/bin/bash
-# Build one part: build.sh <stylus|holder|all|...> <name>. Leaves <name>.sc in /var/lib/motostylus-sc and prints the checks.
-cd "$(dirname "$0")" && python3 gen_stylus.py "$1" "/tmp/$2.json" || exit 1
+# Build one part: build.sh <stylus|holder|all|path|nose_test|ring_test1..3> <name> [NAME=EXPR ...]. Leaves <name>.sc in /var/lib/motostylus-sc and prints the checks.
+cd "$(dirname "$0")" && python3 gen_stylus.py "$1" "/tmp/$2.json" "${@:3}" || exit 1
 ./sc.sh run - --results --quiet --save "$2.sc" < "/tmp/$2.json" > "/tmp/$2.out" 2> "/tmp/$2.err"; rc=$?
 [ $rc = 75 ] && { cat "/tmp/$2.err"; exit 75; }
 python3 - "$2" $rc <<'PY'

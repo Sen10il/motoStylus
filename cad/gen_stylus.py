@@ -144,7 +144,7 @@ def outline(S, name):
     a7 = S.arc(q, al, lo[2])
     a8 = S.arc(f"{a7}.end", lo[1], lo[0]); a9 = S.arc(f"{a8}.end", L("(sN+70 mm)/2"), L("sN")); S.line(f"{a9}.end", f"{a1}.start"); S.end()
 
-def stylus(S):
+def stylus(S, plain=False):
     ev = S.ev; h = ev("PenT")/2; top = lambda p, z=h: [*S.pt(p), z]
     outline(S, "Stylus outline")
     S.cmd("solid.extrude", sketch="Stylus outline", distance="PenT", direction="symmetric", name="Body", body_name="Stylus")
@@ -152,11 +152,12 @@ def stylus(S):
     # one facet all the way round, front and back: 0.9 mm across, 2.2 mm down the side (steeper than 45 degrees, so it prints clean)
     S.cmd("solid.chamfer", edges=[top(U("30"))], distance="EdgeC", distance2="EdgeZ", name="Front facet")
     S.cmd("solid.chamfer", edges=[top(U("30"), -h)], distance="EdgeC", distance2="EdgeZ", flip=True, name="Back facet")
+    if plain: return S
     # ---- tip lock: a counterbored hole from the nose. An M4 stud cuts its thread in the narrow part; the tip's skirt sits in the pocket
     a = ev(A("sN")); ax = [math.cos(a), -math.sin(a), 0]; n = S.pt(mid("sN", "0 mm"))
     S.cmd("solid.hole", position=[f"{mid('sN','0 mm')[0]}", f"{mid('sN','0 mm')[1]}", "0 mm"], direction=ax, diameter="StudD", depth="StudL", type="counterbore", cb_diameter="PocketD", cb_depth="TipIn", name="Tip lock")
     rim = [n[0]+ax[1]*ev("PocketD")/2, n[1]-ax[0]*ev("PocketD")/2, 0]
-    S.cmd("solid.chamfer", edges=[rim], distance="0.25 mm", name="Pocket lead-in")
+    S.cmd("solid.chamfer", edges=[rim], distance="0.12 mm", name="Pocket lead-in")   # small, so it still fits when TipOD changes
     # a small hole from the back into the end of the stud hole, so copper tape or a wire can touch the metal stud
     q = "sN+StudL-2.5 mm"
     S.cmd("solid.hole", position=[f"{mid('sN','0 mm')[0]}+(StudL-2.5 mm)*{ax[0]:.6f}", f"{mid('sN','0 mm')[1]}+(StudL-2.5 mm)*{ax[1]:.6f}", "-PenT/2"], direction=[0, 0, 1], diameter="2.2 mm", depth="PenT/2", name="Contact hole")
@@ -201,14 +202,36 @@ def refs(S):
     S.cmd("solid.cylinder", base=at(-0.5), axis=X, radius=2, height=5.5, operation="cut", targets=["Tip (ref)"], name="Tip bore (ref)")
     S.cmd("solid.cylinder", base=at(-0.5), axis=X, radius=1.75, height=16, operation="new", name="M4 stud (ref)", body_name="Stud (ref)")
 
+def nose_test(S):
+    """Three short noses to try the tip locks: 1 dot = A bare tip, 2 dots = B thread-wrapped, 3 dots = C metal tube."""
+    for k, (n, extra) in enumerate((("A", "0 mm"), ("B", "0.7 mm"), ("C", "1.0 mm"))):
+        y = 16*k; B = f"Nose {n}"; S.sketch(f"Nose {n} outline")
+        S.cmd("sketch.draw.dimensioned", command="sketch.rectangle.two_point", params={"p0": [0, y], "p1": [24, y+9.2]}, dimensions={"width": "24 mm", "height": "9.2 mm"}); 
+        if k: S.cmd("sketch.dimension", entities=["origin", "p1"], type="vertical", value=f"{y} mm");
+        S.cmd("sketch.finish")
+        S.cmd("solid.extrude", sketch=f"Nose {n} outline", distance="PenT", operation="new", name=B, body_name=B)
+        S.cmd("solid.fillet", edges=[[0, y, 4.5], [0, y+9.2, 4.5], [24, y, 4.5], [24, y+9.2, 4.5]], radius="1.5 mm", body=B, name=f"{B} corners")
+        S.cmd("solid.chamfer", edges=[[12, y, 9]], distance="EdgeC", distance2="EdgeZ", body=B, name=f"{B} front facet"); S.cmd("solid.chamfer", edges=[[12, y, 0]], distance="EdgeC", distance2="EdgeZ", flip=True, body=B, name=f"{B} back facet")
+        S.cmd("solid.hole", position=[0, y+4.6, 4.5], direction=[1, 0, 0], diameter="StudD", depth="StudL", type="counterbore", cb_diameter=f"TipOD+{extra}", cb_depth="TipIn", name=f"{B} lock")
+        for j in range(k+1): S.cmd("solid.cylinder", base=[13+3*j, y+4.6, 8.4], radius=0.8, height=2, operation="cut", targets=[B], name=f"{B} dot {j+1}")
+
+def ring_test(S, dots):
+    """The real ring on a short handle, with a hole for a luggage scale hook."""
+    stylus(S, plain=True); S.cmd("solid.box", corner=[-5, -60, -10], length=68, width=100, height=20, operation="cut", targets=["Stylus"], name="Cut handle short")
+    c = S.pt(mid("70", "0 mm")); S.cmd("solid.cylinder", base=[*c, -10], radius=2.5, height=20, operation="cut", targets=["Stylus"], name="Hook hole")
+    for j in range(dots): S.cmd("solid.cylinder", base=[*S.pt(mid(str(76+2.6*j), "0 mm")), S.ev("PenT")/2-0.6], radius=0.8, height=2, operation="cut", targets=["Stylus"], name=f"Dot {j+1}")
+
 def tipend(g, sg):         # outermost point of a rounded ring end
     k = f"(Rot+{g})"; d = "RingT/2"; r = "(RingR+RingT/2)"
     s1, s2 = ("+", "-") if sg < 0 else ("-", "+")
     return (f"OX+{r}*cos{k}{s1}{d}*sin{k}", f"OY+{r}*sin{k}{s2}{d}*cos{k}")
 
 if __name__ == "__main__":
-    S = Script(); what = sys.argv[1]; params(S); holder_params(S)
+    # gen_stylus.py WHAT out.json [NAME=EXPR ...]: a NAME=EXPR replaces that parameter's value
+    what, out, S = sys.argv[1], sys.argv[2], Script(dict(a.split("=", 1) for a in sys.argv[3:])); params(S); holder_params(S)
     if what in ("stylus", "all", "path"): stylus(S); inlay(S)
     if what in ("holder", "all", "path"): holder(S, bump=what != "path"); tab(S)     # path: no bump, to check the rest of the way in
     if what in ("all", "path"): refs(S)
-    S.dump(sys.argv[2])
+    if what == "nose_test": nose_test(S)
+    if what.startswith("ring_test"): ring_test(S, int(what[-1]))
+    S.dump(out)

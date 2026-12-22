@@ -1,6 +1,6 @@
 # Safety features
 
-**Status: ideas only. Nothing here has been built or tested.**
+**Status: features 1 to 4 and 6 are modelled in [Karambit v1](cad.md). Nothing has been printed or tested.**
 
 The rule behind all of them: the stylus must never get between the rider's hand and the controls.
 
@@ -12,7 +12,7 @@ The rule behind all of them: the stylus must never get between the rider's hand 
 | 2 | The ring is open, never a closed loop | If the stylus twists and catches, it can slide off | Snag it on a fixed hook and pull the hand away |
 | 3 | The ring flexes open at a planned weak spot | A hard pull frees the finger instead of holding the hand back | Pull test rings with a luggage scale and record the load that opens each one |
 | 4 | It does not open by accident | A ring that falls off in normal use is no use | Shake it, tap with it, and draw it from the holder 100 times |
-| 5 | It goes back in at any angle | The rider's eyes stay on the road | Parked: put it away without looking, 20 times |
+| 5 | It goes back in without looking. The chosen curve only fits one way round, so this needs a good lead-in | The rider's eyes stay on the road | Parked: put it away without looking, 20 times |
 | 6 | The holder grips it through vibration and wind | A loose stylus becomes litter or a hazard | Pull test on the holder, then a short ride with a tether |
 | 7 | The dangling stylus can't jam the throttle or front brake | Feature 1 is only safe if this is true | Parked, engine off: work both controls fully with the stylus hanging in every position |
 | 8 | The holder and ring clear everything at full steering lock | A snag at low speed can drop the bike | Turn the bars fully both ways on each bike |
@@ -21,7 +21,7 @@ The rule behind all of them: the stylus must never get between the rider's hand 
 
 The ring has to open inside a window:
 
-- **Above** the pull needed to draw the stylus from its holder. Otherwise the ring opens every time it's used. That pull is estimated at about 11 N, roughly the weight of 1.1 kg, for concept A.
+- **Above** the pull needed to draw the stylus from its holder. Otherwise the ring opens every time it's used. That pull is estimated at about 8 N, roughly the weight of 0.8 kg, for Karambit v1.
 - **Below** a pull that would hurt a finger or slow the hand down. This limit is not set yet. It needs testing by hand, in gloves, on a parked bike.
 
 If the window turns out to be too narrow, make the holder catch lighter before making the ring stronger.

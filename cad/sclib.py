@@ -4,11 +4,11 @@ defined and follow a parameter change. ev() works the same expressions out in Py
 import json, math, re
 
 class Script:
-    def __init__(s): s.c = []; s.p = {}
+    def __init__(s, override=None): s.c = []; s.p = {}; s.o = override or {}
     def cmd(s, name_, /, **params): s.c.append({"command": name_, "params": params}); return s
     # ---- parameters
     def param(s, name, expr, note=""):
-        s.p[name] = s.ev(expr); d = {"name": name, "expression": expr}
+        expr = s.o.get(name, expr); s.p[name] = s.ev(expr); d = {"name": name, "expression": expr}
         s.cmd("parameters.add", **d)
         if note: s.cmd("parameters.comment", name=name, comment=note)
     def ev(s, e):

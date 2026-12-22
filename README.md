@@ -4,7 +4,9 @@
 
 ![Four stylus concepts, each shown loose and parked in its holder](docs/images/banner.png)
 
-These are four possible shapes for the same small object. None of them has won yet.
+These are four possible shapes for the same small object. **C, the karambit, has been chosen**, with an open ring like the one on D:
+
+![The chosen design in its holder](docs/images/karambit-v1-assembled.png)
 
 ## Why make one?
 
@@ -25,7 +27,6 @@ So the ring is being designed to fail, on purpose and in a chosen place.
 - **It stays with you.** The ring keeps the stylus on your finger, so your hand can go straight back to the throttle.
 - **It's never a closed loop.** The ring has a gap, so there's always a way out.
 - **It gives way in a planned spot.** A thin section bends under a hard pull, opens the gap and frees your finger. Normal use shouldn't set it off.
-- **It should go home without looking.** A round shank would drop into the holder at any angle, so your eyes can stay on the road.
 
 The tricky bit is the number in the middle: strong enough that it never lets go by accident, weak enough that it always lets go in time. Finding it will take a lot of deliberate breaking. [How the safety features will be tested](docs/safety.md)
 
@@ -38,7 +39,7 @@ The tricky bit is the number in the middle: strong enough that it never lets go 
 | **[C · Karambit](docs/concepts.md#c--karambit)** | A curved handle in a matching sheath | The best looking, and a great holder | Closed ring, only fits one way round |
 | **[D · Skelett](docs/concepts.md#d--skelett)** | An open frame with a hook for a ring | The open ring slips off if it catches | Could slip off by accident |
 
-The final design will probably borrow from several: the curve of C, the any-angle fit of B and the open ring of D.
+The design being built is the curve and holder of C with the open ring of D. The any-angle fit of B didn't make it: a curved stylus only goes in one way round.
 
 ## Old ideas in a new object
 
@@ -52,8 +53,9 @@ Almost nothing here is new, which is half the fun.
 
 - [x] Work out what it has to do
 - [x] Draw four shapes to scale
+- [x] Choose a shape: C, with an open ring
+- [x] Model it in CAD
 - [ ] Check that the tip still works through a plastic handle and a glove
-- [ ] Choose a shape, or a mix
 - [ ] Print test rings and pull them until they open
 - [ ] Try it on a parked bike, then on the road
 
@@ -61,10 +63,10 @@ Everything pictured is a computer drawing. **Nothing has been printed or tested 
 
 The phone stays in a fixed mount, and the stylus is only for brief taps. [New Zealand's phone rules](https://www.nzta.govt.nz/safety/driving-safely/driver-distraction/using-mobile-phones-while-driving) still apply.
 
-## Which one would you pick?
+## Would you have picked the same one?
 
 I'd love to know, especially if you have a reason I haven't thought of. Tell me directly, or [leave a note here](https://github.com/Sen10il/motoStylus/issues).
 
 ---
 
-**More detail:** [the four concepts](docs/concepts.md) · [safety features](docs/safety.md) · [design brief](docs/brief.md) · [engineering notes](docs/engineering.md)
+**More detail:** [the CAD build and test prints](docs/cad.md) · [the four concepts](docs/concepts.md) · [safety features](docs/safety.md) · [design brief](docs/brief.md) · [engineering notes](docs/engineering.md)
