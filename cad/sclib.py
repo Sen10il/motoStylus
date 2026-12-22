@@ -5,7 +5,7 @@ import json, math, re
 
 class Script:
     def __init__(s): s.c = []; s.p = {}
-    def cmd(s, command, **params): s.c.append({"command": command, "params": params}); return s
+    def cmd(s, name_, /, **params): s.c.append({"command": name_, "params": params}); return s
     # ---- parameters
     def param(s, name, expr, note=""):
         s.p[name] = s.ev(expr); d = {"name": name, "expression": expr}
