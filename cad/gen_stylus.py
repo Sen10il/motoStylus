@@ -41,10 +41,12 @@ def params(S):
 
 def holder_params(S):
     P = S.param
-    P("Fit", "0.3 mm", "Side gap between pen and holder"); P("FitZ", "0.3 mm", "Gap above and below the pen"); P("Wall", "3 mm", "Side wall"); P("Floor", "3 mm", "Floor over the tape")
+    P("Fit", "0.3 mm", "Side gap between pen and holder"); P("FitZ", "0.3 mm", "Gap above and below the pen"); P("Wall", "3.6 mm", "Side wall"); P("Floor", "3 mm", "Floor over the tape")
     P("LeafT", "2.8 mm", "Catch leaf thickness = front wall. SETS THE HOLDING FORCE"); P("LeafW", "6.6 mm", "Catch leaf width"); P("SlotW", "1.2 mm", "Slot beside the leaf"); P("sL", "21 mm", "Station of the leaf root")
     P("sH0", "-4.5 mm", "Holder bottom end"); P("sH1", "56 mm", "Holder mouth"); P("FlOut", "3.5 mm", "Base flange overhang"); P("FlT", "1.6 mm", "Base flange edge")
-    P("Bump", "1.05 mm", "Bump depth below the front of the pen"); P("BumpR", "2.6 mm", "Bump radius"); P("sTab", "51.5 mm", "Station of the thumb tab"); P("Seat", "0.2 mm", "Bump sits this far toward the tip, so it pushes the pen home")
+    P("Facet", "3 mm", "Front facet of the sheath"); P("sF", "46 mm", "Funnel starts here"); P("FunW", "9.4 mm", "Funnel half width at its outer end"); P("FunU", "6.4 mm", "Funnel height toward the leaf"); P("FunD", "6.7 mm", "Funnel depth toward the tape")
+    P("MouthR", "0.9 mm", "Round on the mouth and the leaf end")
+    P("Bump", "1.05 mm", "Bump depth below the front of the pen"); P("BumpR", "2.6 mm", "Bump radius"); P("sTab", "48.8 mm", "Station of the thumb tab"); P("Seat", "0.2 mm", "Bump sits this far toward the tip, so it pushes the pen home")
     P("Zc", "PenT/2+FitZ"); P("Zb", "0-Zc-Floor", "Tape face"); P("Zt", "Zc+LeafT", "Front face")
 
 def shell_outline(S, name, d, s0, s1, offset):
@@ -54,33 +56,57 @@ def shell_outline(S, name, d, s0, s1, offset):
     S.line(f"{a}.end", f"{b}.end"); S.line(f"{b}.start", f"{a}.start"); S.end()
 
 def holder(S, bump=True):
-    ev = S.ev; H = ["Holder"]; zb, zt = ev("Zb"), ev("Zt")
+    ev = S.ev; H = ["Holder"]; zb, zt, zc = ev("Zb"), ev("Zt"), ev("Zc"); m1 = ev("sH1")
     up = lambda d, s, z: [*S.pt(edge(f"(RU+{d})", "", s)), z]; lo = lambda d, s, z: [*S.pt(edge(f"(RL-{d})", "-1*", s)), z]
-    d = "(Fit+Wall)"; f = "(Fit+Wall+FlOut)"; s0, s1 = "(sH0-3 mm)", "(sH1+3 mm)"; zf = zb+ev("FlT+FlOut-0.4 mm")
-    shell_outline(S, "Sheath outline", d, "sH0", "sH1", "Zb"); S.cmd("solid.extrude", sketch="Sheath outline", distance="Zt-Zb", operation="new", name="Sheath", body_name="Holder")
-    S.cmd("solid.fillet", edges=[up(d, "sH0", 0), lo(d, "sH0", 0)], radius="5 mm", body="Holder", name="Sheath bottom corners")
-    S.cmd("solid.fillet", edges=[up(d, "sH1", 0), lo(d, "sH1", 0)], radius="3.6 mm", body="Holder", name="Sheath mouth corners")
-    S.cmd("solid.chamfer", edges=[up(d, "25", zt)], distance="3 mm", body="Holder", name="Sheath front facet")
-    shell_outline(S, "Base outline", f, s0, s1, "Zb"); S.cmd("solid.extrude", sketch="Base outline", distance="FlT+FlOut-0.4 mm", operation="new", name="Base", body_name="BaseTmp")
+    fx = lambda s, t, z: [*S.pt(mid(str(s), f"({t})")), z]     # a point at station s, t across, height z
+    fil = lambda name, e, rad, **k: S.cmd("solid.fillet", edges=e, radius=rad, body="Holder", name=name, **k)
+    d = "(Fit+Wall)"; f = "(Fit+Wall+FlOut)"; s0, s1 = "(sH0-3 mm)", "(sH1+3 mm)"; w = ev("W+Fit+Wall"); hw = lambda s, dd=d: math.dist(S.pt(edge(f"(RU+{dd})", "", str(s))), S.pt(mid(str(s), "0 mm")))
+    # the front facet runs past the mouth and is then cut square, so the leaf keeps its thickness to the end
+    shell_outline(S, "Sheath outline", d, "sH0", "(sH1+7 mm)", "Zb"); S.cmd("solid.extrude", sketch="Sheath outline", distance="Zt-Zb", operation="new", name="Sheath", body_name="Holder")
+    fil("Sheath bottom corners", [up(d, "sH0", 0), lo(d, "sH0", 0)], "4.2 mm")
+    S.cmd("solid.chamfer", edges=[up(d, "25", zt)], distance="Facet", body="Holder", name="Sheath front facet")
+    F = ev("Facet"); fil("Facet softening", [up(d, "25", zt-F)], "2 mm")
+    shell_outline(S, "Mouth trim", "(Fit+Wall+2 mm)", "sH1", "(sH1+12 mm)", "Zb-1 mm"); S.cmd("solid.extrude", sketch="Mouth trim", distance="Zt-Zb+2 mm", operation="cut", targets=H, name="Mouth trim cut")
+    fil("Mouth rounds", [fx(m1, 0, zt)], "MouthR")
+    # base: the 45 degree skirt runs up into the wall
+    shell_outline(S, "Base outline", f, s0, s1, "Zb"); S.cmd("solid.extrude", sketch="Base outline", distance="FlT+FlOut+1 mm", operation="new", name="Base", body_name="BaseTmp")
     S.cmd("solid.fillet", edges=[up(f, s0, zb+1), lo(f, s0, zb+1), up(f, s1, zb+1), lo(f, s1, zb+1)], radius="7 mm", body="BaseTmp", name="Base corners")
-    S.cmd("solid.chamfer", edges=[up(f, "25", zf)], distance="FlOut-0.4 mm", body="BaseTmp", name="Base skirt")
+    S.cmd("solid.chamfer", edges=[up(f, "25", zb+ev("FlT+FlOut+1 mm"))], distance="FlOut+1 mm", body="BaseTmp", name="Base skirt")
+    S.cmd("solid.fillet", edges=[up(f, "25", zb+ev("FlT"))], radius="1.5 mm", body="BaseTmp", name="Skirt edge round")
+    S.cmd("solid.fillet", edges=[up(f, "25", zb)], radius="0.5 mm", body="BaseTmp", name="Tape face edge round")
     S.cmd("solid.combine", target="Holder", tools=["BaseTmp"], operation="join", name="Join base")
+    fil("Base blend", [up(d, "25", zb+ev("FlT+FlOut"))], "2 mm")
     # the pen slides in from the mouth and its nose stops on a ledge; the tip hangs free in a smaller chamber that drains at the bottom
     shell_outline(S, "Pen channel", "Fit", "(sN-0.2 mm)", "(sH1+8 mm)", "0-Zc"); S.cmd("solid.extrude", sketch="Pen channel", distance="2*Zc", operation="cut", targets=H, name="Pen channel cut")
     shell_outline(S, "Tip chamber", "(0-0.9 mm)", "(sH0-8 mm)", "(sN+1 mm)", "0-3.5 mm"); S.cmd("solid.extrude", sketch="Tip chamber", distance="7 mm", operation="cut", targets=H, name="Tip chamber cut")
+    # funnel: a loft from just inside the channel to a wide opening past the base, so the pen can be stabbed in without aiming
+    def section(name, s, side, zu, zd, c):
+        a = A(s); o = mid(s, "0 mm"); n_ = ev(a); S.sketch(name, plane={"origin": [o[0], o[1], "0 mm"], "x_dir": [math.sin(n_), math.cos(n_), 0], "y_dir": [0, 0, 1]})
+        k = [[f"0-({side})", f"0-({zd})"], [side, f"0-({zd})"], [side, f"{zu}-{c}"], [f"{side}-{c}", zu], [f"0-({side}-{c})", zu], [f"0-({side})", f"{zu}-{c}"]]
+        for q in range(6): S.line(k[q] if q == 0 else f"l{q}.end", k[q+1] if q < 5 else "l1.start")
+        S.end()
+    section("Funnel inner", "sF", "(W+Fit-0.25 mm)", "(Zc-0.1 mm)", "(Zc-0.1 mm)", "(0.6 mm+0*W)"); section("Funnel outer", "(sH1+4 mm)", "FunW", "FunU", "FunD", "(3 mm+0*W)")
+    S.cmd("solid.loft", sections=[{"sketch": "Funnel inner"}, {"sketch": "Funnel outer"}], operation="cut", targets=H, name="Funnel")
     # spring leaf: two slots through the front wall, open at the mouth
     S.sketch("Leaf slots", offset="Zc-1 mm"); a, b, m = "sL", "(sH1+8 mm)", "(sL+sH1+8 mm)/2"
     for g in ("", "0-"):
         i, o, c = f"({g}LeafW/2)", f"({g}(LeafW/2+SlotW))", f"({g}(LeafW/2+SlotW/2))"
         x = S.arc(mid(a, i), mid(m, i), mid(b, i)); y = S.arc(mid(a, o), mid(m, o), mid(b, o)); S.arc(f"{x}.start", mid(f"({a}-SlotW/2)", c), f"{y}.start"); S.line(f"{x}.end", f"{y}.end")
     S.end(); S.cmd("solid.extrude", sketch="Leaf slots", distance="LeafT+3 mm", operation="cut", targets=H, name="Leaf slots cut")
-    fx = lambda s, t, z: [*S.pt(mid(str(s), f"({t})")), z]
     S.cmd("solid.chamfer", edges=[fx(40, "LeafW/2", zt), fx(40, "LeafW/2+SlotW", zt), fx(40, "0-LeafW/2", zt), fx(40, "0-(LeafW/2+SlotW)", zt)], distance="0.4 mm", body="Holder", name="Leaf slot edges")
     # bump under the leaf
     g = ev(A("sG-Seat")); c = mid("(sG-Seat)", "0 mm"); zt0 = "(PenT/2-Bump)"; k = "sqrt(BumpR^2-(BumpR-(Zc+0.5 mm-(PenT/2-Bump)))^2)"
     if bump: S.sketch("Catch bump", plane={"origin": [c[0], c[1], "0 mm"], "x_dir": [math.cos(g), -math.sin(g), 0], "y_dir": [0, 0, 1]})
     if bump: q = S.arc([f"0-{k}", "Zc+0.5 mm"], ["0*Zc", zt0], [k, "Zc+0.5 mm"]); S.line(f"{q}.end", f"{q}.start"); S.end()
     if bump: S.cmd("solid.extrude", sketch="Catch bump", distance="LeafW-0.8 mm", direction="symmetric", operation="join", targets=H, name="Catch bump body")
+    # ---- last sharp edges
+    k56 = (m1-ev("sF"))/(m1+4-ev("sF")); k59 = (m1+3-ev("sF"))/(m1+4-ev("sF")); lin = lambda a, b, k: a+(b-a)*k
+    zu = lin(zc-0.1, ev("FunU"), k56); fw = lin(ev("W+Fit-0.25 mm"), ev("FunW"), k56); zd = -lin(zc-0.1, ev("FunD"), k59); lw, sw = ev("LeafW/2"), ev("LeafW/2+SlotW")
+    fil("Leaf end underside", [fx(m1, 0, zu)], "0.4 mm", tangent_chain=False)
+    fil("Funnel side edges", [fx(m1, fw, -1), fx(m1, -fw, -1)], "0.3 mm", tangent_chain=False)
+    fil("Funnel floor edge", [fx(m1+3, 0, zd)], "0.3 mm")
+    section("Drain inner", "(sH0+0.8 mm)", "(3.3 mm+0*W)", "(3.4 mm+0*W)", "(3.4 mm+0*W)", "(0.5 mm+0*W)"); section("Drain outer", "(sH0-1 mm)", "(5.1 mm+0*W)", "(5.2 mm+0*W)", "(5.2 mm+0*W)", "(0.5 mm+0*W)")
+    S.cmd("solid.loft", sections=[{"sketch": "Drain inner"}, {"sketch": "Drain outer"}], operation="cut", targets=H, name="Drain flare")
     # socket for the thumb tab
     c = mid("sTab", "0 mm"); S.cmd("solid.hole", position=[c[0], c[1], "Zt"], direction=[0, 0, -1], diameter="3.2 mm", depth="2.3 mm", name="Tab socket")
 
@@ -135,27 +161,30 @@ def outline(S, name):
     fb, fa = step(S, "FB", "FlexB", "+"), step(S, "FA", "FlexA", "-")
     al = arcmid(S, "AL", ("OX", "OY"), ro, fa[0], lo[2])
     S.sketch(name)
-    a1 = S.arc(U("sN"), U("(sN+70 mm)/2"), up[0]); a2 = S.arc(f"{a1}.end", up[1], up[2])
+    a1 = S.arc(U("sN-2 mm"), U("(sN+70 mm)/2"), up[0]); a2 = S.arc(f"{a1}.end", up[1], up[2])
     a3 = S.arc(f"{a2}.end", ("OX+ARmx*(RingR+RingT)/ARl", "OY+ARmy*(RingR+RingT)/ARl"), ring(ro, "GapB"))
     a4 = S.arc(f"{a3}.end", tipend("GapB", -1), ring(ri, "GapB")); a5 = S.arc(f"{a4}.end", ring(ri, "(GapB+GapA+360 deg)/2"), ring(ri, "GapA"))
     a6 = S.arc(f"{a5}.end", tipend("GapA", 1), ring(ro, "GapA"))
     q = f"{a6}.end"
     for m, e in ((ring(ro, "(GapA+FlexB+FlexS)/2"), fb[0]), (fb[1], fb[2]), (fb[3], fb[4]), (ring("RingR+FlexT", "(FlexA+FlexB)/2"), fa[4]), (fa[3], fa[2]), (fa[1], fa[0])): q = S.arc(q, m, e)+".end"
     a7 = S.arc(q, al, lo[2])
-    a8 = S.arc(f"{a7}.end", lo[1], lo[0]); a9 = S.arc(f"{a8}.end", L("(sN+70 mm)/2"), L("sN")); S.line(f"{a9}.end", f"{a1}.start"); S.end()
+    a8 = S.arc(f"{a7}.end", lo[1], lo[0]); a9 = S.arc(f"{a8}.end", L("(sN+70 mm)/2"), L("sN-2 mm")); S.line(f"{a9}.end", f"{a1}.start"); S.end()
 
 def stylus(S, plain=False):
     ev = S.ev; h = ev("PenT")/2; top = lambda p, z=h: [*S.pt(p), z]
     outline(S, "Stylus outline")
     S.cmd("solid.extrude", sketch="Stylus outline", distance="PenT", direction="symmetric", name="Body", body_name="Stylus")
-    S.cmd("solid.fillet", edges=[top(U("sN"), 0), top(L("sN"), 0)], radius="1.5 mm", name="Nose corners")
     # one facet all the way round, front and back: 0.9 mm across, 2.2 mm down the side (steeper than 45 degrees, so it prints clean)
     S.cmd("solid.chamfer", edges=[top(U("30"))], distance="EdgeC", distance2="EdgeZ", name="Front facet")
     S.cmd("solid.chamfer", edges=[top(U("30"), -h)], distance="EdgeC", distance2="EdgeZ", flip=True, name="Back facet")
+    # cut the nose square, so the facets do not eat into the face round the tip pocket, then round it
+    shell_outline(S, "Nose trim", "2 mm", "(sN-6 mm)", "sN", "0-PenT/2-1 mm"); S.cmd("solid.extrude", sketch="Nose trim", distance="PenT+2 mm", operation="cut", targets=["Stylus"], name="Nose trim cut")
     if plain: return S
     # ---- tip lock: a counterbored hole from the nose. An M4 stud cuts its thread in the narrow part; the tip's skirt sits in the pocket
     a = ev(A("sN")); ax = [math.cos(a), -math.sin(a), 0]; n = S.pt(mid("sN", "0 mm"))
     S.cmd("solid.hole", position=[f"{mid('sN','0 mm')[0]}", f"{mid('sN','0 mm')[1]}", "0 mm"], direction=ax, diameter="StudD", depth="StudL", type="counterbore", cb_diameter="PocketD", cb_depth="TipIn", name="Tip lock")
+    S.cmd("solid.fillet", edges=[top(mid("sN", "0 mm")), top(mid("sN", "0 mm"), -h), top(U("sN"), 0), top(L("sN"), 0)]+nose_facets(S), radius="0.7 mm", tangent_chain=False, name="Nose rounds")
+    S.cmd("solid.chamfer", edges=[[n[0]+ax[1]*ev("PocketD")/2, n[1]-ax[0]*ev("PocketD")/2, 0]], distance="0.25 mm", name="Pocket rim")
     # a small hole from the back into the end of the stud hole, so copper tape or a wire can touch the metal stud
     q = "sN+StudL-2.5 mm"
     S.cmd("solid.hole", position=[f"{mid('sN','0 mm')[0]}+(StudL-2.5 mm)*{ax[0]:.6f}", f"{mid('sN','0 mm')[1]}+(StudL-2.5 mm)*{ax[1]:.6f}", "-PenT/2"], direction=[0, 0, 1], diameter="2.2 mm", depth="PenT/2", name="Contact hole")
@@ -219,6 +248,14 @@ def ring_test(S, dots):
     c = S.pt(mid("70", "0 mm")); S.cmd("solid.cylinder", base=[*c, -10], radius=2.5, height=20, operation="cut", targets=["Stylus"], name="Hook hole")
     for j in range(dots): S.cmd("solid.cylinder", base=[*S.pt(mid(str(76+2.6*j), "0 mm")), S.ev("PenT")/2-0.6], radius=0.8, height=2, operation="cut", targets=["Stylus"], name=f"Dot {j+1}")
 
+def nose_facets(S):
+    """Middle of the four facet edges on the nose face."""
+    h = S.ev("PenT")/2; o = []
+    for E, sg in ((U, 1), (L, -1)):
+        e, c = S.pt(E("sN")), S.pt(mid("sN", "0 mm")); w = math.dist(e, c); f = (w-S.ev("EdgeC")/2)/w; p = [c[0]+(e[0]-c[0])*f, c[1]+(e[1]-c[1])*f]
+        o += [[*p, h-S.ev("EdgeZ")/2], [*p, -h+S.ev("EdgeZ")/2]]
+    return o
+
 def tipend(g, sg):         # outermost point of a rounded ring end
     k = f"(Rot+{g})"; d = "RingT/2"; r = "(RingR+RingT/2)"
     s1, s2 = ("+", "-") if sg < 0 else ("-", "+")
@@ -232,4 +269,7 @@ if __name__ == "__main__":
     if what in ("all", "path"): refs(S)
     if what == "nose_test": nose_test(S)
     if what.startswith("ring_test"): ring_test(S, int(what[-1]))
+    col = {"stylus": ["Stylus", "Stripe"], "holder": ["Holder", "Tab"], "all": ["Stylus", "Stripe", "Holder", "Tab", "Tip (ref)", "Stud (ref)"]}.get(what, [])
+    for b in col: S.cmd("appearance.assign", bodies=[b], color={"Stylus": "#e8e6e0", "Holder": "#4a4f56", "Tip (ref)": "#26282b", "Stud (ref)": "#b0b4b8"}.get(b, "#f0b010"))
+    S.cmd("browser.visibility", folder="sketches", visible=False)      # they are still in the tree; show one to edit it
     S.dump(out)

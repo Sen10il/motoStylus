@@ -29,6 +29,8 @@
 | 2026-12-22 | Tip lock: M4 metal stud inside, pocket squeeze outside. Thread-wrapped and metal-tube versions as test pieces | Claude (flagged) |
 | 2026-12-22 | Flex section 2.6 mm thick and 18 mm long, sized to open at about twice the pull needed to draw the stylus | Claude (flagged) |
 | 2026-12-22 | Holder prints face down without supports, so the yellow tab and stripe are separate parts | Claude (flagged) |
+| 2026-12-22 | Holder entry must be tapered: stab it in and let go | Scotty |
+| 2026-12-22 | No knife edge on the spring leaf. Round the edges | Scotty |
 
 ## Still open
 

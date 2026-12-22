@@ -1,18 +1,29 @@
-# Karambit v1: build, print and test
+# Karambit v2: build, print and test
 
 **Status: modelled and checked in CAD. Nothing has been printed or tested yet.**
 
-![Stylus in its holder](images/karambit-v1-assembled.png)
-![The parts](images/karambit-v1-parts.png)
+![Stylus in its holder](images/karambit-v2-assembled.png)
+
+## What changed in v2
+
+- **Funnel mouth.** The entry opens on all four sides over the last 10 to 13 mm. The 6 mm tip can be about 5 mm off to either side, or 3 mm high or low, and still go in.
+- **No knife edge.** In v1 the holder's front bevel cut across the spring leaf and left it sharp. The leaf now ends 1.7 mm thick and rounded.
+- **Rounded edges.** The mouth, base, slots, nose and drain are all rounded or bevelled, and the base blends into the wall.
+
+![The funnel mouth](images/karambit-v2-funnel.png)
+
+Both parts are solid. In these cuts, stripes are solid material:
+
+![Four cuts through the stylus and holder](images/karambit-v2-section.png)
 
 ## Parts
 
 | Part | File | Print it | Weight if solid |
 |---|---|---|---|
-| Stylus | `stylus_v1` | Flat on its back | 12.9 g |
-| Holder | `holder_v1` | Front face down, no supports | 13.3 g |
-| Thumb tab | `tab_v1` | Top face down, in yellow | 0.1 g |
-| Stripe | `stripe_v1` | Flat, in yellow | 0.1 g |
+| Stylus | `stylus_v2` | Flat on its back | 12.9 g |
+| Holder | `holder_v2` | Front face down, no supports | 14.3 g |
+| Thumb tab | `tab_v2` | Top face down, in yellow | 0.1 g |
+| Stripe | `stripe_v2` | Flat, in yellow | 0.1 g |
 | M4 x 16 mm stud | Buy: grub screw or cut threaded rod | | |
 
 The 3MF and STL files are already turned the right way up for the bed. Suggested settings for PETG with a 0.4 mm nozzle: 0.15 mm layers, 5 perimeters and 100% infill. The ring has to be solid, or its release load will change.
@@ -61,16 +72,18 @@ A split collet was considered and dropped. With a 6 mm tip there is only about 1
 |---|---|---|
 | Length with 8.5 mm of tip showing | 120 mm | 119.7 mm |
 | Length out of the holder | At least 60 mm | 64 mm |
-| Slides out along its curve, 13 positions | Touches only the catch bump | Pass |
+| Slides in along its curve, 15 positions | Touches only the catch bump | Pass, from about 149,000 surface points tested at each position |
 | Parts overlapping when parked | None beyond light contact at the catch | Pass, 0.003 mm³ |
 | Sketches fully defined | All | Pass |
-| Rebuilds with tip 5 to 6.5 mm, ring bore 26 to 30 mm, flex 2.2 to 3.0 mm | No errors | Pass |
+| Rebuilds with tip 5 to 6.5 mm, flex 2.2 to 3.0 mm, ring bore 26 to 29 mm | No errors | Pass |
+| Solid all the way through | Yes | Pass, by point sampling: 10,190 mm³ against 10,170 mm³ in the design |
 | Fits the MK4 bed (250 x 210 x 220 mm) | Yes | Largest part 113 x 38 x 9 mm |
 
 Known limits:
 
-- The ring bore can't go down to 25 mm without redrawing the flex section.
-- A few edges are still square: the rim of the tip pocket, inside the holder mouth, the end of the leaf, the stripe groove and the holder's tape face.
+- A 30 mm ring bore fails on a rounding step in SolidCraft. 29 mm and 32 mm both work. 25 mm needs the flex section redrawn.
+- SolidCraft's own overlap check missed two real overlaps, so `cad/meshcheck.c` checks the path separately.
+- A few hidden edges are still square: the ledge the nose rests on, the channel corners, the stripe groove and the underside of the slots.
 - The wide floor inside the holder prints as a 12 mm bridge. Expect it to sag a little.
 
 ## Sizes to confirm
@@ -89,14 +102,15 @@ The design is a script, `cad/gen_stylus.py`. Every size is a named parameter in 
 
 ```
 cd cad
-./build.sh all v1                    # the whole design
-./build.sh all v1 "TipOD=5.6 mm"     # with a different tip
+./build.sh all v2                    # the whole design
+./build.sh all v2 "TipOD=5.6 mm"     # with a different tip
 ./build.sh nose_test nt
 ./build.sh ring_test1 rt1 "FlexT=2.2 mm"
 ./build.sh ring_test2 rt2 "FlexT=2.6 mm"
 ./build.sh ring_test3 rt3 "FlexT=3.0 mm"
-python3 check_path.py v1.sc          # slide-out check
-python3 export.py v1                 # 3MF and STL
+python3 check_path.py v2.sc          # quick slide-in check
+python3 export.py v2                 # 3MF and STL
+python3 export.py v1 tests           # the test pieces
 ```
 
 `sc.sh` runs SolidCraft in a sandbox. It won't start unless there is enough free memory.

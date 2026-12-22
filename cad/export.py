@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
-"""Export print files: each part lies on its print face at Z 0. export.py <version>; files land in /var/lib/motostylus-sc."""
+"""Export print files: each part lies on its print face at Z 0. export.py <version> [tests]; files land in /var/lib/motostylus-sc."""
 import json, subprocess, sys
 V = sys.argv[1]; J = {  # design: {file: (body, point on the face that goes on the print bed)}
-  "v1.sc": {f"stylus_{V}": ("Stylus", [40, 0, -4.5]), f"holder_{V}": ("Holder", [15, -4, 7.6]), f"tab_{V}": ("Tab", [51.5, 0, 9.8]), f"stripe_{V}": ("Stripe", [69, -1.2, 4.5])},
+  f"{V}.sc": {f"stylus_{V}": ("Stylus", [40, 0, -4.5]), f"holder_{V}": ("Holder", [15, -4, 7.6]), f"tab_{V}": ("Tab", [48.8, 0, 9.8]), f"stripe_{V}": ("Stripe", [69, -1.2, 4.5])},
   "nt.sc": {f"test_nose_A_{V}": ("Nose A", [12, 4.6, 0]), f"test_nose_B_{V}": ("Nose B", [12, 20.6, 0]), f"test_nose_C_{V}": ("Nose C", [12, 36.6, 0])},
   "rt1.sc": {f"test_ring_1dot_2.2mm_{V}": ("Stylus", [80, -4, -4.5])}, "rt2.sc": {f"test_ring_2dot_2.6mm_{V}": ("Stylus", [80, -4, -4.5])}, "rt3.sc": {f"test_ring_3dot_3.0mm_{V}": ("Stylus", [80, -4, -4.5])}}
+J = {k: v for k, v in J.items() if (k == f"{V}.sc") != ("tests" in sys.argv)}
 def run(src, c):
     r = subprocess.run(["./sc.sh", "run", "-", "--in", src, "--results", "--quiet"], input=json.dumps({"commands": c}), capture_output=True, text=True)
     if r.returncode: print("FAILED", src, r.stderr[-700:], r.stdout[-500:]); sys.exit(1)

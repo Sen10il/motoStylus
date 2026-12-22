@@ -6,7 +6,7 @@
 
 These are four possible shapes for the same small object. **C, the karambit, has been chosen**, with an open ring like the one on D:
 
-![The chosen design in its holder](docs/images/karambit-v1-assembled.png)
+![The chosen design in its holder](docs/images/karambit-v2-assembled.png)
 
 ## Why make one?
 
@@ -26,6 +26,7 @@ So the ring is being designed to fail, on purpose and in a chosen place.
 
 - **It stays with you.** The ring keeps the stylus on your finger, so your hand can go straight back to the throttle.
 - **It's never a closed loop.** The ring has a gap, so there's always a way out.
+- **It goes home with a stab.** The holder has a wide funnel mouth and the curve lines the stylus up, so you can push it in without aiming and let go.
 - **It gives way in a planned spot.** A thin section bends under a hard pull, opens the gap and frees your finger. Normal use shouldn't set it off.
 
 The tricky bit is the number in the middle: strong enough that it never lets go by accident, weak enough that it always lets go in time. Finding it will take a lot of deliberate breaking. [How the safety features will be tested](docs/safety.md)
