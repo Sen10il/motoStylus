@@ -6,7 +6,7 @@
 
 These are four possible shapes for the same small object. **C, the karambit, has been chosen**, with an open ring like the one on D:
 
-![The chosen design in its holder](docs/images/karambit-v2-assembled.png)
+![The chosen design in its holder](docs/images/karambit-v4-fork.png)
 
 ## Why make one?
 
@@ -42,6 +42,16 @@ The tricky bit is the number in the middle: strong enough that it never lets go 
 
 The design being built is the curve and holder of C with the open ring of D. The any-angle fit of B didn't make it: a curved stylus only goes in one way round.
 
+**A is back too.** The arrow now has its own open ring, prints without any supports, and goes in either way up:
+
+![Pilen in its holder on a fork tube](docs/images/pilen-v4-fork.png)
+
+Both can stick straight to the bike, or screw to a curved adapter that sits on the fork tube.
+
+**The tip can't wander off.** Bought styluses tend to lose theirs. Here a small printed core sits inside the rubber tip, and one tiny screw pins the tip, the core and the handle together. [How the tip lock works](docs/tip-lock.md)
+
+![Cut through the tip lock](docs/images/tip-lock.png)
+
 ## Old ideas in a new object
 
 Almost nothing here is new, which is half the fun.
@@ -70,4 +80,4 @@ I'd love to know, especially if you have a reason I haven't thought of. Tell me 
 
 ---
 
-**More detail:** [the CAD build and test prints](docs/cad.md) · [the four concepts](docs/concepts.md) · [safety features](docs/safety.md) · [design brief](docs/brief.md) · [engineering notes](docs/engineering.md)
+**More detail:** [Karambit build](docs/cad.md) · [Pilen build](docs/pilen.md) · [the tip lock](docs/tip-lock.md) · [the four concepts](docs/concepts.md) · [safety features](docs/safety.md) · [design brief](docs/brief.md) · [engineering notes](docs/engineering.md)

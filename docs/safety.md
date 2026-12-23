@@ -1,6 +1,6 @@
 # Safety features
 
-**Status: features 1 to 6 are modelled in [Karambit v2](cad.md). Nothing has been printed or tested.**
+**Status: features 1 to 6 are modelled in [Karambit v3](cad.md) and [Pilen v2](pilen.md). Nothing has been printed or tested.**
 
 The rule behind all of them: the stylus must never get between the rider's hand and the controls.
 
@@ -21,7 +21,7 @@ The rule behind all of them: the stylus must never get between the rider's hand 
 
 The ring has to open inside a window:
 
-- **Above** the pull needed to draw the stylus from its holder. Otherwise the ring opens every time it's used. That pull is estimated at about 8 N, roughly the weight of 0.8 kg, for Karambit v2.
+- **Above** the pull needed to draw the stylus from its holder. Otherwise the ring opens every time it's used. That pull is estimated at about 8 N, roughly the weight of 0.8 kg, for Karambit v3.
 - **Below** a pull that would hurt a finger or slow the hand down. This limit is not set yet. It needs testing by hand, in gloves, on a parked bike.
 
 If the window turns out to be too narrow, make the holder catch lighter before making the ring stronger.
@@ -32,4 +32,5 @@ If the window turns out to be too narrow, make the holder catch lighter before m
 - The weak spot must not depend on layer bonding, because that varies from print to print. Print the ring flat.
 - Heat, cold, sun and repeated use all change how plastic bends. Test old and hot parts, not just new ones.
 - Any crack or white stress mark at the weak spot means replace the stylus.
+- **Never fix anything to the sliding part of the fork.** The adapters go on the fixed upper tube only, clear of the cables, at full steering lock both ways.
 - **Test 7 comes before any test on the road.** If the stylus can block a control, the design does not go on a moving bike.

@@ -7,14 +7,15 @@ class Script:
     def __init__(s, override=None): s.c = []; s.p = {}; s.o = override or {}
     def cmd(s, name_, /, **params): s.c.append({"command": name_, "params": params}); return s
     # ---- parameters
-    def param(s, name, expr, note=""):
+    def param(s, name, expr, note="", fav=False):
         expr = s.o.get(name, expr); s.p[name] = s.ev(expr); d = {"name": name, "expression": expr}
+        if fav: d["favorite"] = True          # favourites are listed first: the sizes to measure and change
+        if note: d["comment"] = note
         s.cmd("parameters.add", **d)
-        if note: s.cmd("parameters.comment", name=name, comment=note)
     def ev(s, e):
         if isinstance(e, (int, float)): return float(e)
         t = re.sub(r'([\d.]+)\s*deg', r'(\1*DEG)', e); t = re.sub(r'([\d.]+)\s*mm', r'\1', t).replace('^', '**')
-        return float(eval(t, {"__builtins__": {}, "sin": math.sin, "cos": math.cos, "sqrt": math.sqrt, "acos": math.acos, "DEG": math.pi/180}, dict(s.p)))
+        return float(eval(t, {"__builtins__": {}, "sin": math.sin, "cos": math.cos, "sqrt": math.sqrt, "acos": math.acos, "asin": math.asin, "max": max, "min": min, "DEG": math.pi/180}, dict(s.p)))
     def pt(s, p): return [s.ev(p[0]), s.ev(p[1])]
     # ---- sketches
     def sketch(s, name, plane="XY", offset=None):

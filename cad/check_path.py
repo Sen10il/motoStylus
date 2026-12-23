@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Slide the pen out along its curve and measure the overlap with the holder at each step. check_path.py <design.sc>"""
 import json, math, subprocess, sys
-P = ["Stylus", "Stripe", "Tip (ref)", "Stud (ref)"]; c = []; prev = 0; steps = [0, 1, 2, 3, 4, 6, 8, 12, 18, 26, 36, 48, 62]
+P = ["Stylus", "Stripe", "Core", "Tip (ref)", "Tip screw (ref)"]; c = []; prev = 0; steps = [0, 1, 2, 3, 4, 6, 8, 12, 18, 26, 36, 48, 62]
 c.append({"command": "inspect.interference", "params": {"bodies": P, "against": ["Holder", "Tab"]}})
 for s in steps[1:]:
     c.append({"command": "solid.move", "params": {"bodies": P, "origin": [50, -150, 0], "axis": [0, 0, 1], "angle": f"{-math.degrees((s-prev)/150):.6f} deg", "name": f"out {s}"}}); prev = s

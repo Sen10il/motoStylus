@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Moto stylus, concept C (karambit) with the compliant open ring. Writes a SolidCraft command script.
 
-Usage: python3 gen_stylus.py [stylus|holder|all] out.json
+Usage: python3 gen_stylus.py stylus|core|holder|adapter|all|path|ring_test1..3 out.json [NAME=EXPR ...]
 Axes: +X runs from the tip to the ring, +Y is across the pen, +Z points away from the bike.
 The shank follows a circle of radius Rc centred on (X0, -Rc). "Station" s is the distance along that circle.
 """
@@ -9,45 +9,46 @@ import math, os, sys
 sys.dont_write_bytecode = True
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from sclib import Script
-
-TIP_OUT = 8.5   # mm of tip that shows in front of the nose. ASSUMED until a tip is measured
+import joint, tiplock
 
 def params(S):
     P = S.param
-    # measured by Scotty 2026-12-22
-    P("TipID", "3.6 mm", "Silicone tip bore. MEASURED by Scotty")
-    P("TipIn", "5 mm", "Tip length held inside the pen. MEASURED by Scotty")
-    P("TipOD", "6 mm", "Silicone tip outside diameter. ASSUMED: measure and change")
+    # ---- measure these and type them in: they are favourites, so SolidCraft lists them first
+    P("TipDomeD", "8 mm", "Silicone tip: widest diameter outside the pen. From memory: check it. Up to 9 mm fits with no other change", fav=True)
+    P("TipOD", "6 mm", "Silicone tip: diameter of the part inside the pen. ASSUMED: measure it", fav=True)
+    P("TipOut", "8.5 mm", "Silicone tip: length that shows. ASSUMED: measure it", fav=True)
+    P("TipIn", "5 mm", "Silicone tip: length held inside the pen. MEASURED by Scotty", fav=True); P("TipID", "3.6 mm", "Silicone tip bore. MEASURED by Scotty")
+    P("RingR", "16 mm", "Ring hole radius. Glove measured 26 x 30 mm by Scotty: 30/2 + 1", fav=True); P("Len", "120 mm", "Length from tip to ring", fav=True)
+    tiplock.params(S)
     # shank
     P("X0", "50 mm", "Where the shank curve is level"); P("Rc", "150 mm", "Shank curve radius")
-    P("W", "5.6 mm", "Half width of the shank at X0"); P("Tap", "3.7 mm", "Taper: sideways shift of the two edge arcs")
-    P("PenT", "9 mm", "Pen thickness"); P("sN", "8 mm", "Station of the nose face"); P("BlendU", "14 mm", "Blend radius, thumb side"); P("BlendL", "10 mm", "Blend radius, ring side")
+    P("TipRoom", "max(9 mm, TipDomeD)/2+0.4 mm", "Half width of the space for the tip"); P("W", "max(TipRoom+2.2 mm, TSeat+THeadH+1.1 mm)", "Half width of the shank at X0: hides the tip and the head of its screw"); P("Tap", "3.7 mm", "Taper: sideways shift of the two edge arcs")
+    P("PenT", "max(9.6 mm, PocketD+2.4 mm)", "Pen thickness: grows by itself for a pocket over 7.2 mm"); P("sN", "8 mm", "Station of the nose face"); P("BlendU", "14 mm", "Blend radius, thumb side"); P("BlendL", "10 mm", "Blend radius, ring side")
     P("RU", "sqrt((Rc+W)^2+Tap^2)", "Upper edge arc"); P("RL", "sqrt((Rc-W)^2+Tap^2)", "Lower edge arc")
     # ring
-    P("RingR", "14 mm", "Ring bore radius. ASSUMED: from a 24 mm gloved finger"); P("RingT", "5 mm", "Ring thickness")
-    P("sO", "103.9 mm", "Station of the ring centre"); P("tO", "-5 mm", "Ring centre offset")
-    P("GapA", "35 deg", "Ring gap: start angle"); P("GapB", "105 deg", "Ring gap: end angle")
-    P("FlexT", "2.6 mm", "Thickness of the flex section. SETS THE RELEASE LOAD"); P("FlexA", "-131 deg", "Flex section: root end"); P("FlexB", "-63 deg", "Flex section: arm end")
+    P("RingT", "5 mm", "Ring thickness")
+    P("tO", "-5 mm", "Ring centre offset"); P("RO", "Rc+tO"); P("OX", f"X0+Rc*sin({A('sN')})-TipOut*cos({A('sN')})+Len-RingR-RingT", "Ring centre X"); P("sO", "X0+Rc*asin((OX-X0)/RO)/(57.29578 deg)", "Station of the ring centre")
+    P("GapA", "41 deg", "Ring gap: start angle"); P("GapB", "111 deg", "Ring gap: end angle")
+    P("FlexT", "2.7 mm", "Thickness of the flex section. SETS THE RELEASE LOAD", fav=True); P("FlexA", "-131 deg", "Flex section: root end"); P("FlexB", "-63 deg", "Flex section: arm end")
     P("FlexR", "4 mm", "Rounds at both ends of the flex section")
     P("EdgeC", "0.9 mm", "Edge facet, across the pen"); P("EdgeZ", "2.2 mm", "Edge facet, down the side")
-    # tip lock
-    P("PocketD", "TipOD", "Tip pocket. A bare: TipOD. B thread-wrapped: TipOD+0.7. C metal tube: TipOD+1.0"); P("StudD", "3.5 mm", "Hole that an M4 stud cuts its own thread in"); P("StudL", "18 mm", "Depth of the stud hole from the nose")
     # catch
     P("sG", "44 mm", "Station of the catch groove"); P("GrR", "2.7 mm", "Catch groove radius"); P("GrD", "0.9 mm", "Catch groove depth")
     # thumb grip and stripe
     P("sT", "59 mm", "Station of the first thumb scallop"); P("GripP", "4 mm", "Scallop pitch"); P("GripR", "2.2 mm", "Scallop radius"); P("GripD", "0.7 mm", "Scallop depth")
-    P("StrA", "60 mm", "Stripe start"); P("StrB", "78 mm", "Stripe end"); P("StrW", "2.4 mm", "Stripe width"); P("StrD", "1.2 mm", "Stripe depth")
-    P("RO", "Rc+tO"); P("OX", f"X0+RO*sin({A('sO')})", "Ring centre X"); P("OY", f"-Rc+RO*cos({A('sO')})", "Ring centre Y"); P("Rot", f"-1*({A('sO')})", "Ring frame angle")
+    P("StrA", "60 mm", "Stripe start"); P("StrB", "76 mm", "Stripe end"); P("StrW", "2.4 mm", "Stripe width"); P("StrD", "1.2 mm", "Stripe depth")
+    P("OY", f"-Rc+RO*cos({A('sO')})", "Ring centre Y"); P("Rot", f"-1*({A('sO')})", "Ring frame angle")
 
 def holder_params(S):
     P = S.param
-    P("Fit", "0.3 mm", "Side gap between pen and holder"); P("FitZ", "0.3 mm", "Gap above and below the pen"); P("Wall", "3.6 mm", "Side wall"); P("Floor", "3 mm", "Floor over the tape")
+    P("Fit", "0.3 mm", "Side gap between pen and holder"); P("FitZ", "0.3 mm", "Gap above and below the pen"); P("Wall", "3.6 mm", "Side wall"); P("Floor", "4 mm", "Floor over the tape: room for the screw head")
     P("LeafT", "2.8 mm", "Catch leaf thickness = front wall. SETS THE HOLDING FORCE"); P("LeafW", "6.6 mm", "Catch leaf width"); P("SlotW", "1.2 mm", "Slot beside the leaf"); P("sL", "21 mm", "Station of the leaf root")
-    P("sH0", "-4.5 mm", "Holder bottom end"); P("sH1", "56 mm", "Holder mouth"); P("FlOut", "3.5 mm", "Base flange overhang"); P("FlT", "1.6 mm", "Base flange edge")
-    P("Facet", "3 mm", "Front facet of the sheath"); P("sF", "46 mm", "Funnel starts here"); P("FunW", "9.4 mm", "Funnel half width at its outer end"); P("FunU", "6.4 mm", "Funnel height toward the leaf"); P("FunD", "6.7 mm", "Funnel depth toward the tape")
+    P("sH0", "-4.5 mm", "Holder bottom end"); P("sH1", "56 mm", "Holder mouth"); P("FlOut", "3.5 mm", "Base flange overhang"); P("FlT", "4.2 mm", "Base flange edge")
+    P("Facet", "3 mm", "Front facet of the sheath"); P("sF", "46 mm", "Funnel starts here"); P("FunW", "W+3.8 mm", "Funnel half width at its outer end"); P("FunU", "6.4 mm", "Funnel height toward the leaf"); P("FunD", "6 mm", "Funnel depth toward the tape")
     P("MouthR", "0.9 mm", "Round on the mouth and the leaf end")
-    P("Bump", "1.05 mm", "Bump depth below the front of the pen"); P("BumpR", "2.6 mm", "Bump radius"); P("sTab", "48.8 mm", "Station of the thumb tab"); P("Seat", "0.2 mm", "Bump sits this far toward the tip, so it pushes the pen home")
-    P("Zc", "PenT/2+FitZ"); P("Zb", "0-Zc-Floor", "Tape face"); P("Zt", "Zc+LeafT", "Front face")
+    P("Bump", "1.05 mm", "Bump depth below the front of the pen"); P("BumpR", "2.6 mm", "Bump radius"); P("sSc", "14 mm", "Screw"); P("PortD", "6.6 mm", "Screwdriver port in the front wall")
+    P("sTab", "48.8 mm", "Station of the thumb tab"); P("Seat", "0.2 mm", "Bump sits this far toward the tip, so it pushes the pen home")
+    P("Zc", "PenT/2+FitZ"); P("Zb", "0-Zc-Floor", "Tape face"); P("Zt", "Zc+LeafT", "Front face"); joint.params(S)
 
 def shell_outline(S, name, d, s0, s1, offset):
     """Closed outline that follows the pen's edges at a distance d, from station s0 to s1."""
@@ -73,12 +74,12 @@ def holder(S, bump=True):
     S.cmd("solid.fillet", edges=[up(f, s0, zb+1), lo(f, s0, zb+1), up(f, s1, zb+1), lo(f, s1, zb+1)], radius="7 mm", body="BaseTmp", name="Base corners")
     S.cmd("solid.chamfer", edges=[up(f, "25", zb+ev("FlT+FlOut+1 mm"))], distance="FlOut+1 mm", body="BaseTmp", name="Base skirt")
     S.cmd("solid.fillet", edges=[up(f, "25", zb+ev("FlT"))], radius="1.5 mm", body="BaseTmp", name="Skirt edge round")
-    S.cmd("solid.fillet", edges=[up(f, "25", zb)], radius="0.5 mm", body="BaseTmp", name="Tape face edge round")
+    S.cmd("solid.chamfer", edges=[up(f, "25", zb)], distance="NestC", body="BaseTmp", name="Nest bevel")
     S.cmd("solid.combine", target="Holder", tools=["BaseTmp"], operation="join", name="Join base")
     fil("Base blend", [up(d, "25", zb+ev("FlT+FlOut"))], "2 mm")
     # the pen slides in from the mouth and its nose stops on a ledge; the tip hangs free in a smaller chamber that drains at the bottom
     shell_outline(S, "Pen channel", "Fit", "(sN-0.2 mm)", "(sH1+8 mm)", "0-Zc"); S.cmd("solid.extrude", sketch="Pen channel", distance="2*Zc", operation="cut", targets=H, name="Pen channel cut")
-    shell_outline(S, "Tip chamber", "(0-0.9 mm)", "(sH0-8 mm)", "(sN+1 mm)", "0-3.5 mm"); S.cmd("solid.extrude", sketch="Tip chamber", distance="7 mm", operation="cut", targets=H, name="Tip chamber cut")
+    shell_outline(S, "Tip chamber", "(0-1.2 mm)", "(sH0-8 mm)", "(sN+1 mm)", "0-min(TipRoom, Zc-0.1 mm)"); S.cmd("solid.extrude", sketch="Tip chamber", distance="2*min(TipRoom, Zc-0.1 mm)", operation="cut", targets=H, name="Tip chamber cut")
     # funnel: a loft from just inside the channel to a wide opening past the base, so the pen can be stabbed in without aiming
     def section(name, s, side, zu, zd, c):
         a = A(s); o = mid(s, "0 mm"); n_ = ev(a); S.sketch(name, plane={"origin": [o[0], o[1], "0 mm"], "x_dir": [math.sin(n_), math.cos(n_), 0], "y_dir": [0, 0, 1]})
@@ -105,10 +106,47 @@ def holder(S, bump=True):
     fil("Leaf end underside", [fx(m1, 0, zu)], "0.4 mm", tangent_chain=False)
     fil("Funnel side edges", [fx(m1, fw, -1), fx(m1, -fw, -1)], "0.3 mm", tangent_chain=False)
     fil("Funnel floor edge", [fx(m1+3, 0, zd)], "0.3 mm")
-    section("Drain inner", "(sH0+0.8 mm)", "(3.3 mm+0*W)", "(3.4 mm+0*W)", "(3.4 mm+0*W)", "(0.5 mm+0*W)"); section("Drain outer", "(sH0-1 mm)", "(5.1 mm+0*W)", "(5.2 mm+0*W)", "(5.2 mm+0*W)", "(0.5 mm+0*W)")
+    section("Drain inner", "(sH0+0.8 mm)", "(TipRoom-0.5 mm)", "(TipRoom-0.2 mm)", "(TipRoom-0.2 mm)", "(0.5 mm+0*W)"); section("Drain outer", "(sH0-1 mm)", "(TipRoom+1.3 mm)", "(TipRoom+1.6 mm)", "(TipRoom+1.6 mm)", "(0.5 mm+0*W)")
     S.cmd("solid.loft", sections=[{"sketch": "Drain inner"}, {"sketch": "Drain outer"}], operation="cut", targets=H, name="Drain flare")
     # socket for the thumb tab
     c = mid("sTab", "0 mm"); S.cmd("solid.hole", position=[c[0], c[1], "Zt"], direction=[0, 0, -1], diameter="3.2 mm", depth="2.3 mm", name="Tab socket")
+
+def screw_joint(S):
+    """Screw hole and peg holes in the floor, and a port in the front wall for the screwdriver.
+    This holder prints face down, so the recess is built up in 0.2 mm steps (slot, square, circle): each layer bridges between
+    edges that are already there, and nothing hangs in the air."""
+    ev = S.ev; H = ["Holder"]; g = ev(A("sSc")); X = [math.cos(g), -math.sin(g)]; Y = [math.sin(g), math.cos(g)]; c = mid("sSc", "0 mm"); q = S.pt(c)
+    joint.holder_holes(S, c)
+    def step_(name, lx, ly, z, h):
+        S.sketch(name, plane={"origin": [c[0], c[1], z], "x_dir": [*X, 0], "y_dir": [*Y, 0]})
+        S.cmd("sketch.draw.dimensioned", command="sketch.rectangle.center", params={"center": [0, 0], "corner": [ev(lx)/2, ev(ly)/2]}, dimensions={"width": lx, "height": ly}); S.end()
+        S.cmd("solid.extrude", sketch=name, distance=h, direction="negative", operation="cut", targets=H, name=name+" cut")
+    step_("Bridge step 1", "HeadD", "2*(W+Fit)-1.6 mm", "0-Zc+1 mm", "1.2 mm"); step_("Bridge step 2", "HeadD", "HeadD", "0-Zc+1 mm", "1.4 mm")
+    step_("Bridge step 3", "ClearD", "HeadD-0.7 mm", "Zb+Floor-HeadH+1 mm", "1.2 mm"); step_("Bridge step 4", "ClearD", "ClearD", "Zb+Floor-HeadH+1 mm", "1.4 mm")
+    joint.cyl(S, "Driver port", c, "Zc-1 mm", "PortD", "LeafT+3 mm", "cut", "Holder"); pr = ev("PortD")/2
+    S.cmd("solid.chamfer", edges=[[q[0]+pr, q[1], ev("Zt")]], distance="0.8 mm", body="Holder", name="Port bevel"); S.cmd("solid.fillet", edges=[[q[0]+pr, q[1], ev("Zc")]], radius="0.4 mm", body="Holder", name="Port inner round")
+
+def adapter(S):
+    """Fork adapter: follows the holder's base outline, with a curve for the tube and its tape. Prints standing on its mouth end."""
+    ev = S.ev; f = "(Fit+Wall+FlOut)"; s0, s1 = "(sH0-3 mm)", "(sH1+3 mm)"; zb = ev("Zb"); up = lambda s, z: [*S.pt(edge(f"(RU+{f})", "", s)), z]; lo = lambda s, z: [*S.pt(edge(f"(RL-{f})", "-1*", s)), z]
+    def block(name, body, z, grow, dist, down):      # the base outline, grown by grow, with the same corners
+        g = f"(Fit+Wall+FlOut+{grow})"; e0, e1 = f"(sH0-3 mm-{grow})", f"(sH1+3 mm+{grow})"; shell_outline(S, name+" outline", g, e0, e1, z)
+        S.cmd("solid.extrude", sketch=name+" outline", distance=dist, direction="negative" if down else "positive", operation="new", name=name, body_name=body); zm = ev(z)+(-2 if down else 2)
+        S.cmd("solid.fillet", edges=[[*S.pt(E(f"({R_}{sg}{g})", sn, s)), zm] for E, R_, sg, sn in ((edge, "RU", "+", ""), (edge, "RL", "-", "-1*")) for s in (e0, e1)], radius="7 mm", body=body, name=name+" corners")
+    block("Adapter body", "Adapter", "Zb+RimH", "0*Zb", "RimH+AdT+12 mm", True)
+    # the nest: a copy of the holder's bevelled bottom, a little larger, cut out of the top. What is left is the rim
+    block("Nest tool", "NestTool", "Zb", "NestGap", "5 mm", False); S.cmd("solid.chamfer", edges=[[*S.pt(edge("(RU+Fit+Wall+FlOut+NestGap)", "", "25")), zb]], distance="NestC", body="NestTool", name="Nest tool bevel")
+    S.cmd("solid.combine", target="Adapter", tools=["NestTool"], operation="cut", name="Nest")
+    # the tube runs along the chord of the curved holder
+    a, b = S.pt(mid("-5", "0 mm")), S.pt(mid("57", "0 mm")); L = math.dist(a, b); d = [(b[0]-a[0])/L, (b[1]-a[1])/L]; o = [a[0]-d[0]*30-d[1]*1.6, a[1]-d[1]*30+d[0]*1.6]
+    S.cmd("solid.cylinder", base=[o[0], o[1], "Zb-AdT-SadR"], axis=[d[0], d[1], 0], radius="SadR", height=f"{L+60:.3f} mm", operation="cut", targets=["Adapter"], name="Tube curve")
+    m = S.pt(mid(s1, "0 mm")); R = ev("SadR"); off = (m[0]-o[0])*(-d[1])+(m[1]-o[1])*d[0]; z = zb-ev("AdT")-R+math.sqrt(R*R-off*off)
+    TRY("Curve edge round", lambda n: S.cmd("solid.fillet", edges=[[m[0], m[1], z]], radius="0.9 mm", body="Adapter", name=n))
+    joint.pilot(S, mid("sSc", "0 mm"))
+
+SKIP = set(os.environ.get("SKIP", "").split("|"))      # to find a failing round: SKIP='Name|Name'
+def TRY(name, f):
+    if name not in SKIP: f(name)
 
 def tab(S):
     ev = S.ev; g = ev(A("sTab")); c = mid("sTab", "0 mm"); zt = ev("Zt"); n = S.pt(c); X = [math.cos(g), -math.sin(g)]; Y = [math.sin(g), math.cos(g)]
@@ -180,14 +218,10 @@ def stylus(S, plain=False):
     # cut the nose square, so the facets do not eat into the face round the tip pocket, then round it
     shell_outline(S, "Nose trim", "2 mm", "(sN-6 mm)", "sN", "0-PenT/2-1 mm"); S.cmd("solid.extrude", sketch="Nose trim", distance="PenT+2 mm", operation="cut", targets=["Stylus"], name="Nose trim cut")
     if plain: return S
-    # ---- tip lock: a counterbored hole from the nose. An M4 stud cuts its thread in the narrow part; the tip's skirt sits in the pocket
-    a = ev(A("sN")); ax = [math.cos(a), -math.sin(a), 0]; n = S.pt(mid("sN", "0 mm"))
-    S.cmd("solid.hole", position=[f"{mid('sN','0 mm')[0]}", f"{mid('sN','0 mm')[1]}", "0 mm"], direction=ax, diameter="StudD", depth="StudL", type="counterbore", cb_diameter="PocketD", cb_depth="TipIn", name="Tip lock")
+    # ---- tip lock: pocket, core socket and side screw, shared with the other pen
+    F = nose(S); n = S.pt(mid("sN", "0 mm"))
     S.cmd("solid.fillet", edges=[top(mid("sN", "0 mm")), top(mid("sN", "0 mm"), -h), top(U("sN"), 0), top(L("sN"), 0)]+nose_facets(S), radius="0.7 mm", tangent_chain=False, name="Nose rounds")
-    S.cmd("solid.chamfer", edges=[[n[0]+ax[1]*ev("PocketD")/2, n[1]-ax[0]*ev("PocketD")/2, 0]], distance="0.25 mm", name="Pocket rim")
-    # a small hole from the back into the end of the stud hole, so copper tape or a wire can touch the metal stud
-    q = "sN+StudL-2.5 mm"
-    S.cmd("solid.hole", position=[f"{mid('sN','0 mm')[0]}+(StudL-2.5 mm)*{ax[0]:.6f}", f"{mid('sN','0 mm')[1]}+(StudL-2.5 mm)*{ax[1]:.6f}", "-PenT/2"], direction=[0, 0, 1], diameter="2.2 mm", depth="PenT/2", name="Contact hole")
+    tiplock.cuts(F, lambda x, z: SIDE(S, x))
     # ---- catch groove across the front
     g = ev(A("sG")); c = mid("sG", "0 mm")
     S.sketch("Catch groove", plane={"origin": [c[0], c[1], "0 mm"], "x_dir": [math.cos(g), -math.sin(g), 0], "y_dir": [0, 0, 1]})
@@ -220,27 +254,18 @@ def inlay(S):
     stripe(S, "Stripe inlay", "0.1 mm")
     S.cmd("solid.extrude", sketch="Stripe inlay", distance="StrD", direction="negative", operation="new", name="Stripe inlay body", body_name="Stripe")
 
-def refs(S):
-    """Bought parts, for checks and pictures only: the silicone tip and the M4 x 16 stud."""
-    a = S.ev(A("sN")); X = [math.cos(a), -math.sin(a), 0]; n = S.pt(mid("sN", "0 mm")); at = lambda d: [n[0]+d*X[0], n[1]+d*X[1], 0]
-    r = S.ev("TipOD")/2
-    S.cmd("solid.cylinder", base=at(-(TIP_OUT-r)), axis=X, radius=r, height=TIP_OUT-r+S.ev("TipIn"), operation="new", name="Tip skirt (ref)", body_name="Tip (ref)")
-    S.cmd("solid.sphere", center=at(-(TIP_OUT-r)), radius=r, operation="join", targets=["Tip (ref)"], name="Tip dome (ref)")
-    S.cmd("solid.cylinder", base=at(-0.5), axis=X, radius=2, height=5.5, operation="cut", targets=["Tip (ref)"], name="Tip bore (ref)")
-    S.cmd("solid.cylinder", base=at(-0.5), axis=X, radius=1.75, height=16, operation="new", name="M4 stud (ref)", body_name="Stud (ref)")
+def nose(S):
+    a = S.ev(A("sN")); return tiplock.Frame(S, [*mid("sN", "0 mm"), "0 mm"], [math.cos(a), -math.sin(a), 0], [math.sin(a), math.cos(a), 0])
 
-def nose_test(S):
-    """Three short noses to try the tip locks: 1 dot = A bare tip, 2 dots = B thread-wrapped, 3 dots = C metal tube."""
-    for k, (n, extra) in enumerate((("A", "0 mm"), ("B", "0.7 mm"), ("C", "1.0 mm"))):
-        y = 16*k; B = f"Nose {n}"; S.sketch(f"Nose {n} outline")
-        S.cmd("sketch.draw.dimensioned", command="sketch.rectangle.two_point", params={"p0": [0, y], "p1": [24, y+9.2]}, dimensions={"width": "24 mm", "height": "9.2 mm"}); 
-        if k: S.cmd("sketch.dimension", entities=["origin", "p1"], type="vertical", value=f"{y} mm");
-        S.cmd("sketch.finish")
-        S.cmd("solid.extrude", sketch=f"Nose {n} outline", distance="PenT", operation="new", name=B, body_name=B)
-        S.cmd("solid.fillet", edges=[[0, y, 4.5], [0, y+9.2, 4.5], [24, y, 4.5], [24, y+9.2, 4.5]], radius="1.5 mm", body=B, name=f"{B} corners")
-        S.cmd("solid.chamfer", edges=[[12, y, 9]], distance="EdgeC", distance2="EdgeZ", body=B, name=f"{B} front facet"); S.cmd("solid.chamfer", edges=[[12, y, 0]], distance="EdgeC", distance2="EdgeZ", flip=True, body=B, name=f"{B} back facet")
-        S.cmd("solid.hole", position=[0, y+4.6, 4.5], direction=[1, 0, 0], diameter="StudD", depth="StudL", type="counterbore", cb_diameter=f"TipOD+{extra}", cb_depth="TipIn", name=f"{B} lock")
-        for j in range(k+1): S.cmd("solid.cylinder", base=[13+3*j, y+4.6, 8.4], radius=0.8, height=2, operation="cut", targets=[B], name=f"{B} dot {j+1}")
+def SIDE(S, x):
+    """Distance from the nose axis to the pen's upper edge, x behind the nose face."""
+    F = nose(S); r = S.ev("RU"); c = [S.ev("X0+Tap"), S.ev("0-Rc")]; o = F.n(x); d = [o[i]-c[i] for i in (0, 1)]; b = d[0]*F.Y[0]+d[1]*F.Y[1]
+    return -b+math.sqrt(b*b-(d[0]**2+d[1]**2)+r*r)
+
+def refs(S, screw=True):
+    """Bought parts, for checks and pictures only: the silicone tip, its screw and the holder's screw."""
+    tiplock.refs(nose(S))
+    if screw: joint.screw_ref(S, mid("sSc", "0 mm"))
 
 def ring_test(S, dots):
     """The real ring on a short handle, with a hole for a luggage scale hook."""
@@ -265,11 +290,12 @@ if __name__ == "__main__":
     # gen_stylus.py WHAT out.json [NAME=EXPR ...]: a NAME=EXPR replaces that parameter's value
     what, out, S = sys.argv[1], sys.argv[2], Script(dict(a.split("=", 1) for a in sys.argv[3:])); params(S); holder_params(S)
     if what in ("stylus", "all", "path"): stylus(S); inlay(S)
-    if what in ("holder", "all", "path"): holder(S, bump=what != "path"); tab(S)     # path: no bump, to check the rest of the way in
-    if what in ("all", "path"): refs(S)
-    if what == "nose_test": nose_test(S)
+    if what in ("core", "all", "path"): tiplock.core(nose(S))
+    if what in ("holder", "all", "path"): holder(S, bump=what != "path"); screw_joint(S); tab(S)     # path: no bump, to check the rest of the way in
+    if what in ("adapter", "all"): adapter(S)
+    if what in ("all", "path"): refs(S, screw=what == "all")
     if what.startswith("ring_test"): ring_test(S, int(what[-1]))
-    col = {"stylus": ["Stylus", "Stripe"], "holder": ["Holder", "Tab"], "all": ["Stylus", "Stripe", "Holder", "Tab", "Tip (ref)", "Stud (ref)"]}.get(what, [])
-    for b in col: S.cmd("appearance.assign", bodies=[b], color={"Stylus": "#e8e6e0", "Holder": "#4a4f56", "Tip (ref)": "#26282b", "Stud (ref)": "#b0b4b8"}.get(b, "#f0b010"))
+    col = {"stylus": ["Stylus", "Stripe"], "holder": ["Holder", "Tab"], "adapter": ["Adapter"], "core": ["Core"], "all": ["Stylus", "Stripe", "Core", "Holder", "Tab", "Adapter", "Tip (ref)", "Tip screw (ref)", "Screw (ref)"]}.get(what, [])
+    for b in col: S.cmd("appearance.assign", bodies=[b], color={"Stylus": "#3a3f45", "Holder": "#1b1c1e", "Adapter": "#1b1c1e", "Screw (ref)": "#c9ccd0", "Tip (ref)": "#26282b", "Tip screw (ref)": "#c9ccd0"}.get(b, "#F07A18"))
     S.cmd("browser.visibility", folder="sketches", visible=False)      # they are still in the tree; show one to edit it
     S.dump(out)

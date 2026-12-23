@@ -4,7 +4,7 @@
 
 ## Biggest unknown: will the tip work?
 
-A simple stylus tip works by linking the screen to your hand electrically. A plastic handle breaks that link, and a glove makes it worse. Test this before any detailed design: push a tip into a plastic pen tube and try it on a phone in gloves. If it fails, run a metal core or copper foil from the tip to the grip.
+A simple stylus tip works by linking the screen to your hand electrically. A plastic handle breaks that link, and a glove makes it worse. Test this before any detailed design: push a tip into a plastic pen tube and try it on a phone in gloves. If it fails, run copper foil from the screw that holds the tip to the grip. The screw is metal and bites into the silicone. See [the tip lock](tip-lock.md#will-it-still-work-on-the-screen).
 
 ## Will the holder keep hold of it? (concept A)
 
