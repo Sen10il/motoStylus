@@ -1,21 +1,37 @@
-# Pilen v4: build, print and test
+# Pilen v5: build, print and test
 
-**Status: modelled and checked in CAD. Nothing has been printed or tested yet.**
+**Status: v4 is printed and works. v5 is modelled and checked in CAD, but not printed yet.** The holding and release forces are still not measured.
 
-![Pilen in its holder on a fork tube](images/pilen-v4-fork.png)
+![Pilen in its holder with the ticket clip](images/pilen-v5-clip.png)
 
 An arrow-shaped stylus with an open ring that flexes out of the way. The body is graphite with an orange line right round the edge. The holder is black, and either sticks straight to the bike or screws to a curved adapter for the fork tube.
 
-![The parts](images/pilen-v4-parts.png)
+![The parts, v4 shown](images/pilen-v4-parts.png)
 
 - **Prints without supports.** Two 45° lips hook over the stylus instead of a roof.
 - **Goes in either way up,** so the ring gap suits either hand.
 - **Held against the lips.** A spring tongue in the floor pushes the stylus up, to stop rattle, and clicks into a groove.
 - **Stab it in.** The mouth is an open ramp with sloping sides.
-- **New in v4: an orange line on the holder.** It lines up with the stripe on the stylus, so the line runs right through. See [the orange strips](#the-orange-strips).
+- **New in v5: a [ticket clip](ticket-clip.md)** for the side of the holder, on either side.
+- **New in v5: a slimmer nose.** It tapers down to the silicone tip.
+- **An orange line on the holder.** It lines up with the stripe on the stylus, so the line runs right through. See [the orange strips](#the-orange-strips).
 - **The tip is screwed in.** A printed core stiffens the silicone, and a small screw from the side holds it. See [the tip lock](tip-lock.md).
 
-![Cuts through the stylus, holder and adapter](images/pilen-v4-section.png)
+![Cuts through the stylus, holder and adapter, v4 shown](images/pilen-v4-section.png)
+
+## What changed from v4
+
+![The nose of v4 and v5](images/pilen-v5-nose.png)
+
+| Part | Print it again? | Why |
+|---|---|---|
+| Stylus | Only for the slimmer nose | The nose tapers. The tip screw sits 3.2 mm from the nose, was 2.8 |
+| Core | Yes, with the new stylus | The screw hole moved, and the pin is 0.15 mm thicker, which gave the best fit on the printed v4 |
+| Holder | Only for the ticket clip | It gains screw holes, magnet pockets and a small ledge on both sides |
+| Ticket clip | New | See [the ticket clip](ticket-clip.md) |
+| Fork adapter, orange strips | No | The same as v4 |
+
+Both styluses fit both holders.
 
 ## Sizes you can change
 
@@ -23,14 +39,15 @@ Open the design in SolidCraft and look at the top of the **Parameters** list. Th
 
 | Name | Now | What it is | Tested range |
 |---|---|---|---|
-| `TipDomeD` | 8 mm | Widest part of the silicone tip. **From memory, to be checked** | 6 to 10 mm. Up to 9 mm nothing else changes |
-| `TipOD` | 6 mm | Part of the tip inside the pen. **Assumed** | 5 to 7 mm |
-| `TipOut` | 8.5 mm | Length of tip that shows. **Assumed** | 6 to 10 mm |
+| `TipDomeD` | 8 mm | Widest part of the silicone tip | 6 to 10 mm. Up to 9 mm nothing else changes |
+| `TipOD` | 6 mm | Part of the tip inside the pen | 5 to 7 mm |
+| `TipOut` | 8.5 mm | Length of tip that shows | 6 to 10 mm |
 | `TipIn` | 5 mm | Length of tip held inside the pen. Measured | 4 to 7 mm |
 | `TipHole` | 9 mm | Depth of the hole in the tip. **Assumed** | 6 to 12 mm |
-| `CoreGrip` | 0.4 mm | How much thicker the core is than the bore. More grips tighter | 0 to 0.8 mm |
+| `CoreGrip` | 0.55 mm | How much thicker the core is than the bore. More grips tighter. Found by printing it | 0.2 to 0.8 mm |
 | `TScrL`, `TScrD` | 4, 1.6 mm | Tip screw length and thread | 3 to 5, 1.6 to 2 mm |
 | `THeadD`, `THeadH` | 3.4, 1.4 mm | Room for the head of the tip screw | 3 to 3.8, 1.1 to 1.7 mm |
+| `NoseL` | 6 mm | Length of the taper. Longer looks slimmer, but the screw head then stands out | 5 to 8 mm |
 | `LineB` | 50.5 mm | Orange line on the holder: where it ends near the mouth | 40 to 50.5 mm |
 | `StripGrip` | 0.1 mm | How much wider the ribs of the strip are than the pocket. More holds tighter | 0 to 0.2 mm |
 | `RingR` | 16 mm | Half the ring hole. Fits the measured 26 x 30 mm gloved finger | 14 to 17 mm |
@@ -62,11 +79,12 @@ Switch rings in SolidCraft's **Configuration Table**.
 
 | Part | File | Lies on | Colour | Weight if solid |
 |---|---|---|---|---|
-| Stylus, ring N or K | `pilen_stylus_N_v4`, `pilen_stylus_K_v4` | Its back | Graphite + orange | 17 g |
-| Holder | `pilen_holder_v4` | Its tape face | Black | 14 g |
+| Stylus, ring N or K | `pilen_stylus_N_v5`, `pilen_stylus_K_v5` | Its back | Graphite + orange | 17 g |
+| Holder | `pilen_holder_v5` | Its tape face | Black | 14 g |
 | Fork adapter | `pilen_fork_adapter_v4` | Its wide end, standing up | Black | 16 g |
-| Core | `pilen_core_v4` | Its flat side | Any, it is hidden | 0.3 g |
-| Orange strips | `pilen_strip_v4`, print two. Or `pilen_orange_parts_v4`: two strips and three cores in one job | Front face down | Orange | 0.1 g each |
+| Core | `pilen_core_v5` | Its flat side | Any, it is hidden | 0.3 g |
+| Ticket clip | `pilen_clip_base_v5`, `pilen_clip_flap_v5` | Its side | Black, and graphite + orange | 1.6 and 3.8 g |
+| Orange strips | `pilen_strip_v4`, print two. Or `pilen_orange_parts_v5`: two strips and three cores in one job | Front face down | Orange | 0.1 g each |
 | Tip and strip test | `pilen_tip_test_v4`: a short nose, three cores and six strips in one file | As they come | Any | 6 g |
 | Test rings | `pilen_test_ring_N_v4` (1 dot), `pilen_test_ring_K_v4` (2 dots) | Back | Any | 8 g |
 
@@ -128,10 +146,10 @@ The [tape templates](pilen-tape-template.pdf) cover both. Print them at 100%. Ta
 | Length with 8.5 mm of tip showing | 120 mm | 120.0 mm |
 | Length out of the holder | At least 60 mm | 63.5 mm |
 | Surfaces that need support | None | None. The widest flat ceiling in the holder is a 3.2 mm bridge over the tip |
-| Slides in, 15 positions, stylus and 8 mm tip | Touches only the catch bump | Pass |
+| Slides in, 15 positions, both styluses with an 8 mm tip | Touches only the catch bump | Pass, and so does the v4 stylus |
 | Holder in adapter | No overlap | Pass, 0.15 mm side gap |
 | Screw head | Clear of the stylus | Pass |
-| Size changes in the table above | Rebuild without errors | 48 of 48 passed on v3, 20 of 20 on v4 |
+| Size changes in the table above | Rebuild without errors | 47 of 47 passed on v5 |
 | Holder wall left behind the orange pocket | At least 2 mm | About 2.6 mm |
 | Fits the MK4 bed (250 x 210 x 220 mm) | Yes | Largest part 112 x 39 x 10 mm |
 
@@ -145,5 +163,5 @@ export GEN=gen_pilen.py
 ./build.sh ring_test rtn ring=N
 ./build.sh ring_test rtk ring=K
 ./build.sh tip_test tt
-python3 export.py pilen v4
+python3 export.py pilen v5
 ```

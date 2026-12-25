@@ -1,21 +1,21 @@
 # The tip lock: a printed core and one small screw
 
-**Status: modelled and checked in CAD. Nothing has been printed or tested yet.** The Pilen and the Karambit use the same core and the same screw.
+**Status: printed on the Pilen v4, where it fits well.** Pull strength and screen contact are not measured. The Karambit version is not printed yet.
 
 ![Cut through the tip lock](images/tip-lock.png)
 
-- **The core** is a small printed pin with a shoulder. It is 4.0 mm thick in a 3.6 mm bore, so it stretches the silicone by about 8% and stiffens it. The skirt of the tip stops at the shoulder.
+- **The core** is a small printed pin with a shoulder. It is 4.15 mm thick in a 3.6 mm bore on the Pilen, so it stretches the silicone by about 12% and stiffens it. The Karambit still has a 4.0 mm pin. The skirt of the tip stops at the shoulder.
 - **The pin reaches 3 mm past the nose,** which steadies the tip where it bends. It stops 5.5 mm short of the end, so the dome can still flatten on the screen.
 - **The flat side** has two jobs. It is the key that lines up the screw hole, and it is the face the core prints on. The layers then run along the pin, which makes it much harder to snap.
 - **Two shallow flats on the tail** leave room for the ceiling of the socket, which sags a little when it prints.
-- **The screw** goes in from the side, 2.8 mm from the nose. It passes through the wall of the stylus and the silicone, and bites 1.4 mm into the core. The head sits below the surface, so it can't scrape the holder.
+- **The screw** goes in from the side, 3.2 mm from the nose on the Pilen v5 and 2.8 mm on the others. It passes through the wall of the stylus and the silicone, and bites 1.4 mm into the core. The head sits below the surface, so it can't scrape the holder.
 
 ## What you need
 
 | Item | Size |
 |---|---|
 | Self-tapping screw for plastic | 1.6 x 4 mm, with a head up to 3.0 mm wide and 1.4 mm tall |
-| Core | `pilen_core_v4` or `karambit_core_v4`: the same part |
+| Core | The one made for your stylus: `pilen_core_v5`, `pilen_core_v4` or `karambit_core_v4` |
 
 ## Test this first
 
@@ -33,7 +33,7 @@ The block also has two pockets for [press-fit strips](pilen.md#the-orange-strips
 
 1. Measure the hole in your tip with a matchstick. The core assumes it is at least 9 mm deep. If it's shallower, change `TipHole`.
 2. Try the tip on each core. It should need a firm push and stay on when you shake it, without splitting.
-3. Use the winner by changing `CoreGrip`: 0.2, 0.4 or 0.6 mm.
+3. Use the winner by changing `CoreGrip`: 0.2, 0.4 or 0.6 mm. On the first print, 0.55 mm fitted best.
 4. Slide the core into the nose. If it is too tight, change `CoreFit` from 0.3 to 0.4 mm.
 5. Fit the tip as below, then pull hard on it.
 

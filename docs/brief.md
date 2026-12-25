@@ -48,12 +48,21 @@
 | 2026-12-23 | Orange line on both sides of the Pilen holder, level with the stripe on the stylus, picked from six studies | Scotty |
 | 2026-12-23 | The strips press in without glue | Scotty |
 | 2026-12-23 | Grip by small tapered crush ribs, 0.1 mm wider than the pocket | Claude (flagged) |
+| 2026-12-25 | Core pin 0.15 mm thicker, found by printing it | Scotty |
+| 2026-12-25 | A magnetic ticket clip on the side of the holder, hinged at the bottom, with a 45° finger tab | Scotty |
+| 2026-12-25 | First click at 35°, easy to reach, then a stiffer soft stop. No hard stop | Scotty |
+| 2026-12-25 | One clip that a person can move from side to side | Scotty |
+| 2026-12-25 | Ticket spring that jogs in and ramps out, very weak, because tickets are receipt paper | Scotty |
+| 2026-12-25 | Slimmer nose, tapered toward the tip | Scotty |
+| 2026-12-25 | Hinge pin is a 2.5 x 8 mm screw. The 3 x 20 mm dowel is longer than the clip is wide | Claude (flagged) |
+| 2026-12-25 | The shoulder for the ticket is a ledge on the holder, so the clip stays the same on both sides | Claude (flagged) |
+| 2026-12-25 | Magnets 6 x 3 mm, one in the flap and one in the holder wall | Claude (flagged) |
 
 ## Still open
 
 1. ~~Which shape?~~ C, with an open ring
 2. ~~How wide is the gloved finger?~~ 26 x 30 mm
-3. How big is the tip? Its widest part is about 8 mm. The part inside the pen and the depth of its hole are not measured yet
+3. ~~How big is the tip?~~ The sizes in v4 fit the real one
 4. Does the tip work through a plastic handle? See the [engineering notes](engineering.md).
 5. Exactly where does the holder go on each bike?
 6. What load should open the ring? See [safety](safety.md).

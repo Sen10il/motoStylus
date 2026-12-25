@@ -10,7 +10,7 @@ import math, os, sys
 sys.dont_write_bytecode = True
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from sclib import Script
-import joint, pressfit, tiplock
+import clip, joint, pressfit, tiplock
 
 RINGS = {"N": {"FlexT": "2.3 mm", "FlexA": "-99 deg", "FlexB": "-67 deg", "FlexRi": "11 mm", "GapA": "38 deg", "GapB": "108 deg"},
          "K": {"FlexT": "2.7 mm", "FlexA": "-101 deg", "FlexB": "-38 deg", "FlexRi": "4 mm", "GapA": "41 deg", "GapB": "111 deg"}}
@@ -24,9 +24,10 @@ def params(S, ring):
     P("TipOut", "8.5 mm", "Silicone tip: length that shows. ASSUMED: measure it", fav=True)
     P("TipIn", "5 mm", "Silicone tip: length held inside the pen. MEASURED by Scotty", fav=True); P("TipID", "3.6 mm", "Silicone tip bore. MEASURED by Scotty")
     P("RingR", "16 mm", "Ring hole radius. Glove measured 26 x 30 mm by Scotty: 30/2 + 1", fav=True); P("Len", "120 mm", "Length from tip to ring", fav=True)
-    tiplock.params(S)
-    P("TipRoom", "max(9 mm, TipDomeD)/2+0.4 mm", "Half width of the space for the tip"); P("PenT", "max(9.6 mm, PocketD+2.4 mm)", "Pen thickness: grows by itself for a pocket over 7.2 mm"); P("sN", "8 mm", "Nose face"); P("sS", "52 mm", "Widest point of the arrow")
-    P("WN", "max(TipRoom+1.1 mm, TSeat+THeadH)", "Half width at the nose: stops on the ledge beside the tip, and hides the tip screw"); P("WS", "WN+2.3 mm", "Half width at the widest point"); P("WV", "WN+0.4 mm", "Half width at the waist")
+    tiplock.params(S, "0.55 mm", "0.95 mm", "0.7 mm")      # grip 0.55: found by printing it
+    P("TipRoom", "TipDomeD/2+0.4 mm", "Half width of the space for the tip"); P("PenT", "max(9.6 mm, PocketD+2.4 mm)", "Pen thickness: grows by itself for a pocket over 7.2 mm"); P("sN", "8 mm", "Nose face"); P("sS", "52 mm", "Widest point of the arrow")
+    P("WN", "max(6 mm, TipRoom+1.1 mm, TSeat+THeadH)", "Half width of the arrow at the nose, before the taper"); P("WS", "WN+2.3 mm", "Half width at the widest point"); P("WV", "WN+0.4 mm", "Half width at the waist")
+    P("NoseR", "max(TipDomeD/2+0.7 mm, PocketD/2+1.2 mm)", "Nose: radius at the end, 0.7 outside the silicone. It stops on the ledge beside the tip"); P("NoseL", "6 mm", "Nose: length of the taper. Longer looks slimmer, but the head of the tip screw then stands out")
     P("Facet", "2.4 mm", "45 degree facet on the shank. The holder's lips hook over it"); P("EdgeC", "0.8 mm", "Bevel everywhere else")
     P("RingT", "5 mm", "Ring thickness"); P("OX", "sN-TipOut+Len-RingR-RingT", "Ring centre"); P("PsiR", "125 deg", "Where the shoulder lines touch the ring")
     r = RINGS[ring]
@@ -45,6 +46,7 @@ def params(S, ring):
     # the orange line on the holder's side walls: a slot and a printed strip, level with the stylus's accent band
     P("LineA", "3 mm", "Orange line: end near the tip"); P("LineB", "50.5 mm", "Orange line: end near the mouth", fav=True); P("LineW", "BandH", "Orange line: height. The same as the stylus's band"); P("LineZ", "PenT/2", "Orange line: level with the middle of the stylus")
     P("LineD", "1.2 mm", "Orange line: slot depth"); pressfit.params(S)
+    clip.params(S)
     P("LineR", "(HW1-HW0)*(LineB-LineA)/(sH1-sH0)", "Orange line: how far the wall runs out over its length"); P("LineL", "sqrt((LineB-LineA)^2+LineR^2)", "Orange line: length along the wall")
     P("Slope", "(WS-WN)/(sS-sN)", "Arrow taper"); P("sC", "sD-(Fit+LipO)/(FlareW/(10 mm)-Slope)", "Lips start to open: one straight line from here to the mouth")
 
@@ -112,11 +114,12 @@ def stylus(S, plain=False):
             S.cmd("solid.extrude", sketch=nm, distance="67 mm", direction="positive" if sy*zs > 0 else "negative", operation="cut", targets=one, name=nm+" cut")
     if plain: band(S); return M
     S.cmd("solid.box", corner=["sN-20 mm", "-20 mm", "-5 mm"], length="20 mm", width="40 mm", height="20 mm", operation="cut", targets=one, name="Nose trim")
-    # round the eight edges of the nose face
-    a, F, hn = ev("sN"), ev("Facet"), ev("WN"); c = (hn+hn-F)/2, (T+T-F)/2
-    S.cmd("solid.fillet", edges=[[a, 0, 0], [a, 0, T], [a, hn, T/2], [a, -hn, T/2]]+[[a, sy*c[0], z] for sy in (1, -1) for z in (c[1], T-c[1])], radius="0.6 mm", tangent_chain=False, name="Nose rounds")
+    # the taper: a bullet shape turned round the tip's axis. It runs out by itself on the flat faces and the facets
+    e = "(sqrt((WN+Slope*NoseL)^2+(PenT/2-Facet)^2)+0.03 mm)"; S.sketch("Nose taper", plane={"origin": ["sN", "0 mm", "PenT/2"], "x_dir": [1, 0, 0], "y_dir": [0, 1, 0]}); z = "0*NoseL"
+    S.arc([z, "NoseR-0.45 mm"], ["0.13 mm+0*NoseL", "NoseR-0.13 mm"], ["0.4 mm+0*NoseL", "NoseR+0.05 mm"]); S.arc("a1.end", ["0.4*NoseL", f"NoseR+0.6*({e}-NoseR)"], ["NoseL", e]); S.line("a2.end", ["NoseL", "WN+8 mm"]); S.line("l1.end", ["0 mm-1*NoseL/4", "WN+8 mm"]); S.line("l2.end", ["0 mm-1*NoseL/4", "NoseR-0.45 mm"]); S.line("l3.end", "a1.start"); S.end()
+    S.cmd("solid.revolve", sketch="Nose taper", axis={"origin": ["sN", "0 mm", "PenT/2"], "dir": [1, 0, 0]}, angle="360 deg", operation="cut", targets=one, name="Nose taper cut")
     band(S)
-    tiplock.cuts(nose(S), lambda x, z: ev(W(f"sN+{x}"))-(ev("BandD") if x > ev("TScrX") and abs(z) < ev("BandH")/2 else 0), TRY=TRY)
+    tiplock.cuts(nose(S), None, TRY=TRY)
     S.sketch("Catch grooves", plane={"origin": ["sG", "0 mm", "0 mm"], "x_dir": [1, 0, 0], "y_dir": [0, 0, 1]}); S.circle(["0*GrR", "PenT+GrR-GrD"], "GrR"); S.circle(["0*GrR", "GrD-GrR"], "GrR"); S.end()
     S.cmd("solid.extrude", sketch="Catch grooves", distance="30 mm", direction="symmetric", operation="cut", targets=one, name="Catch grooves cut")
     w = math.sqrt(ev("GrR")**2-(ev("GrR")-ev("GrD"))**2); g = ev("sG")
@@ -286,11 +289,12 @@ def tip_test(S):
     o = [ev(x0), -ev(W(x0)), ev("PenT/2")]; straight_strip(S, "side", {"origin": [x0, f"0-{W(x0)}", "PenT/2"], "x_dir": u, "y_dir": v}, "", o, u, v, N, "SideL", 3, "Stylus", G, (14, 20, 26))
     for k in range(3): tiplock.core(tiplock.Frame(S, ["sN", f"0 mm-{14+9*k} mm", "PenT/2"], [1, 0, 0], [0, 1, 0]), f"Core {k+1}", f"(TipID+{0.2*(k+1):.1f} mm)", k+1)
 
-def finish(S, what, M, rg):
+def finish(S, what, M, rg, gone=None):
     """Colours, hidden sketches, parameter groups and the two ring configurations."""
     bodies = {"stylus": ["Stylus"], "holder": ["Holder", "Strip left", "Strip right"], "core": ["Core"], "all": ["Stylus", "Core", "Holder", "Strip left", "Strip right", "Adapter", "Tip (ref)", "Tip screw (ref)", "Screw (ref)"], "adapter": ["Adapter"], "tip_test": ["Stylus"]+[f"{n} {i}" for n in ("Core", "Top strip", "Strip side") for i in (1, 2, 3)]}.get(what, [])
     col = {"Stylus": BODY, "Holder": HOLDER, "Adapter": HOLDER, "Screw (ref)": "#c9ccd0", "Tip (ref)": "#26282b", "Core": ACCENT, "Tip screw (ref)": "#c9ccd0"}
-    for b in bodies: S.cmd("appearance.assign", bodies=[b], color=col.get(b, ACCENT))
+    for b in bodies:
+        if b != gone: S.cmd("appearance.assign", bodies=[b], color=col.get(b, ACCENT))
     if "Stylus" in bodies and M: S.cmd("appearance.assign", body="Stylus", faces=[[x, y, S.ev("BandZ+BandH/2")] for x, y in M], color=ACCENT)
     S.cmd("browser.visibility", folder="sketches", visible=False)
     S.cmd("parameters.group.create", id=9001, name="Worked out (do not edit)")
@@ -305,13 +309,16 @@ def finish(S, what, M, rg):
         S.cmd("config.row", name="Default", delete=True, reply="short"); S.cmd("config.activate", row="Ring N: narrow neck" if rg == "N" else "Ring K: Karambit", reply="short")
 
 if __name__ == "__main__":
-    what, out, a = sys.argv[1], sys.argv[2], dict(x.split("=", 1) for x in sys.argv[3:]); rg = a.pop("ring", "N")
+    what, out, a = sys.argv[1], sys.argv[2], dict(x.split("=", 1) for x in sys.argv[3:]); rg = a.pop("ring", "N"); side, tab = a.pop("clip", "left"), a.pop("tab", "ring")
     S = Script(a); S.g = []; params(S, rg); M = []
     if what in ("stylus", "all", "path"): M = stylus(S)
     if what in ("core", "all", "path"): tiplock.core(nose(S))
-    if what in ("holder", "all", "path"): holder(S, bump=what != "path"); line(S)      # path: no bump, to check the rest of the way in
+    if what in ("holder", "all", "path"): holder(S, bump=what != "path"); line(S); clip.holder_cuts(S)      # path: no bump, to check the rest of the way in
     if what in ("adapter", "all"): adapter(S)
+    if what in ("clip", "all") and side != "none":
+        W = clip.Wall(S, 1 if side == "left" else -1, -1 if tab == "tip" else 1, part=True); clip.base(W, TRY=TRY); clip.flap(W, TRY=TRY); clip.refs(W); clip.colours(W, HOLDER, BODY, ACCENT)
+        if what == "all": S.cmd("solid.remove", bodies=[f"Strip {side}"], name="No strip under the clip")
     if what in ("all", "path"): refs(S, screw=what == "all")
     if what == "ring_test": ring_test(S, rg)
     if what == "tip_test": tip_test(S)
-    finish(S, what, M, rg); S.dump(out)
+    finish(S, what, M, rg, f"Strip {side}" if what == "all" else None); S.dump(out)

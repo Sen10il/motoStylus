@@ -48,6 +48,10 @@ The design being built is the curve and holder of C with the open ring of D. The
 
 Both can stick straight to the bike, or screw to a curved adapter that sits on the fork tube.
 
+**It holds your ticket too.** A small magnetic flap on the side of the Pilen's holder grips a ferry or car-park ticket, and opens with a gloved thumb. The same clip fits either side. [How the ticket clip works](docs/ticket-clip.md)
+
+![The ticket clip: shut, first click, and folded down](docs/images/pilen-v5-clip.png)
+
 **The tip can't wander off.** Bought styluses tend to lose theirs. Here a small printed core sits inside the rubber tip, and one tiny screw pins the tip, the core and the handle together. [How the tip lock works](docs/tip-lock.md)
 
 ![Cut through the tip lock](docs/images/tip-lock.png)
@@ -66,11 +70,13 @@ Almost nothing here is new, which is half the fun.
 - [x] Draw four shapes to scale
 - [x] Choose a shape: C, with an open ring
 - [x] Model it in CAD
+- [x] Print the first Pilen
 - [ ] Check that the tip still works through a plastic handle and a glove
 - [ ] Print test rings and pull them until they open
+- [ ] Print the ticket clip and the slimmer nose
 - [ ] Try it on a parked bike, then on the road
 
-Everything pictured is a computer drawing. **Nothing has been printed or tested yet**, so please don't treat any of it as proven safety gear.
+Everything pictured is a computer drawing. **One Pilen has been printed, and none of the forces have been measured**, so please don't treat any of it as proven safety gear.
 
 The phone stays in a fixed mount, and the stylus is only for brief taps. [New Zealand's phone rules](https://www.nzta.govt.nz/safety/driving-safely/driver-distraction/using-mobile-phones-while-driving) still apply.
 
@@ -80,4 +86,4 @@ I'd love to know, especially if you have a reason I haven't thought of. Tell me 
 
 ---
 
-**More detail:** [Karambit build](docs/cad.md) · [Pilen build](docs/pilen.md) · [the tip lock](docs/tip-lock.md) · [the four concepts](docs/concepts.md) · [safety features](docs/safety.md) · [design brief](docs/brief.md) · [engineering notes](docs/engineering.md)
+**More detail:** [Karambit build](docs/cad.md) · [Pilen build](docs/pilen.md) · [the tip lock](docs/tip-lock.md) · [the ticket clip](docs/ticket-clip.md) · [the four concepts](docs/concepts.md) · [safety features](docs/safety.md) · [design brief](docs/brief.md) · [engineering notes](docs/engineering.md)

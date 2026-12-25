@@ -6,17 +6,17 @@ screw hole, and the face the core prints on, so the layers run along the pin. Th
 Frame: O = middle of the nose face, X = axis into the pen, Y = the side the screw comes from. O is three expressions, X and Y are numbers."""
 import math
 
-def params(S):
+def params(S, core_grip="0.4 mm", wall="1.4 mm", back="0.3 mm"):
     P = S.param
     P("TipHole", "9 mm", "Silicone tip: depth of the hole in it. ASSUMED: measure it with a matchstick", fav=True)
-    P("CoreGrip", "0.4 mm", "The core is this much thicker than the bore of the tip: more = tighter", fav=True)
+    P("CoreGrip", core_grip, "The core is this much thicker than the bore of the tip: more = tighter", fav=True)
     P("TScrL", "4 mm", "Tip screw: length under the head", fav=True); P("TScrD", "1.6 mm", "Tip screw: thread diameter", fav=True)
     P("THeadD", "3.4 mm", "Tip screw: room for the head, head diameter + 0.4", fav=True); P("THeadH", "1.4 mm", "Tip screw: tallest head that stays below the surface", fav=True)
     P("CoreD", "TipID+CoreGrip", "Core: pin diameter"); P("PocketD", "sqrt(TipOD^2-TipID^2+CoreD^2)+0.1 mm", "Tip pocket: the skirt after the core has stretched it, + 0.1")
     P("CorePin", "min(TipHole-1 mm, TipIn+3 mm)", "Core: pin length. Stops 1 mm short of the end of the hole, and leaves the dome free to flatten"); P("CoreTail", "7 mm", "Core: length behind the shoulder")
     P("CoreFit", "0.3 mm", "Core: tail is this much thinner than its socket"); P("CoreT", "PocketD-CoreFit", "Core: tail and shoulder diameter"); P("CoreF", "CoreD/2*cos(45 deg)", "Core: the flat, measured from the axis. 45 degrees, so it prints without support")
     P("CoreRel", "0.25 mm", "Core: shallow flats on both sides of the tail. Room for the socket's ceiling, which sags a little in the print")
-    P("TWall", "1.4 mm", "Pen wall under the screw head"); P("TScrX", "max(2.5 mm, TipIn/2+0.3 mm)", "Tip screw: distance from the nose"); P("TPil", "TScrD-0.25 mm", "Hole the tip screw cuts its thread in"); P("TSeat", "PocketD/2+TWall", "Tip screw: head seat, measured from the axis")
+    P("TWall", wall, "Pen wall under the screw head"); P("TScrX", f"max(2.5 mm, TipIn/2+{back})", "Tip screw: distance from the nose"); P("TPil", "TScrD-0.25 mm", "Hole the tip screw cuts its thread in"); P("TSeat", "PocketD/2+TWall", "Tip screw: head seat, measured from the axis")
 
 class Frame:
     def __init__(s, S, O, X, Y): s.S, s.O, s.X, s.Y = S, O, X, Y; s.Z = [X[1]*Y[2]-X[2]*Y[1], X[2]*Y[0]-X[0]*Y[2], X[0]*Y[1]-X[1]*Y[0]]
@@ -43,7 +43,9 @@ def cuts(F, side, body="Stylus", TRY=lambda n, f: f(n)):
     F.cyl("Tip pocket", F.at("0 mm-1 mm"), F.X, "PocketD", "TipIn+1 mm", "cut", body)
     F.dee("Core socket", "TipIn-0.5 mm", "PocketD", "CoreF+CoreFit/2"); S.cmd("solid.extrude", sketch="Core socket", distance="CoreTail+0.8 mm", operation="cut", targets=[body], name="Core socket cut")
     F.cyl("Tip screw hole", F.at("TScrX"), F.Y, "TPil", "TSeat+0.5 mm", "cut", body); F.cyl("Tip screw head recess", F.at("TScrX", "TSeat"), F.Y, "THeadD", "6 mm", "cut", body)
-    q, r = ev("TScrX"), ev("THeadD")/2; TRY("Tip screw recess rim", lambda n: S.cmd("solid.chamfer", edges=[F.n(q+a*r, side(q+a*r, b*r), b*r) for a, b in ((1, 0), (-1, 0), (0, 1), (0, -1))], distance="0.2 mm", body=body, name=n))
+    q, r = ev("TScrX"), ev("THeadD")/2
+    if side is None: S.cmd("solid.cone", base=F.at("TScrX", "TSeat+THeadH-0.4 mm"), axis=F.Y, radius="THeadD/2", top_radius="THeadD/2+1 mm", height="1 mm", operation="cut", targets=[body], name="Tip screw recess rim")      # a flared rim: works on the tapered nose at any size
+    else: TRY("Tip screw recess rim", lambda n: S.cmd("solid.chamfer", edges=[F.n(q+a*r, side(q+a*r, b*r), b*r) for a, b in ((1, 0), (-1, 0), (0, 1), (0, -1))], distance="0.2 mm", body=body, name=n))
     TRY("Pocket rim", lambda n: S.cmd("solid.chamfer", edges=[F.n(0, 0, ev("PocketD")/2)], distance="0.3 mm", body=body, name=n))
 
 def core(F, body="Core", D="CoreD", dots=0):
