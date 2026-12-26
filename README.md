@@ -2,9 +2,9 @@
 
 **A stylus for using a phone map in thick motorcycle gloves. It clips to the bike, hangs off one finger, and is designed to let go of you the moment it gets in the way.**
 
-![The Pilen stylus parked in its holder on a fork tube](docs/images/pilen-v4-fork.png)
+![The Pilen stylus parked in its holder on a fork tube](docs/images/pilen-fork.png)
 
-**This is now a real product.** The Pilen is printed, and in use on my bike. The picture is the SolidCraft model. I printed mine in white and orange, and left out the orange strips on the holder.
+**This is now a real product.** The Pilen is printed, and in use on my bike. The picture is the SolidCraft model, in the colours I printed: a white and orange stylus, with a black holder and fork adapter.
 
 | | |
 |---|---|

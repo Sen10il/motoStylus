@@ -33,14 +33,14 @@ A small magnetic clip on the side of the holder, for ferry and car-park tickets.
 | Neodymium disc magnet | 2 | 6 mm across, 3 mm thick |
 | Self-tapping screw for plastic | 2 | 2.5 x 8 mm, with a head up to 5 mm wide and 2 mm tall. The same screw as the fork adapter |
 | `pilen_clip_base_v5` | 1 | 1.6 g, black |
-| `pilen_clip_flap_v5` | 1 | 3.8 g, graphite with an orange line |
+| `pilen_clip_flap_v5` | 1 | 3.8 g, the colour of your stylus with an orange line |
 | `pilen_holder_v5` | 1 | The v4 holder has no holes for the clip |
 
 ## Print it
 
 The files already lie the right way. Use 0.2 mm layers, 5 perimeters, 100% infill and no supports.
 
-For the orange line on the flap, add two colour changes in PrusaSlicer: orange at the layer marked **5.60**, and back to graphite at **7.60**. Print the base on its own plate, or the changes will show on it too.
+For the orange line on the flap, add two colour changes in PrusaSlicer: orange at the layer marked **5.60**, and back to the main colour at **7.60**. Print the base on its own plate, or the changes will show on it too.
 
 ## Put it together
 

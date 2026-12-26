@@ -1,12 +1,12 @@
 # Pilen v5: build, print and test
 
-**Status: the Pilen is printed and in use, in white and orange and without the strips on the holder. v5 is modelled and checked in CAD, but not printed yet.** The holding and release forces are still not measured.
+**Status: the Pilen is printed and in use, with a white and orange stylus and a black holder and fork adapter. v5 is modelled and checked in CAD, but not printed yet.** The holding and release forces are still not measured.
 
 ![Pilen in its holder with the ticket clip](images/pilen-v5-clip.png)
 
-An arrow-shaped stylus with an open ring that flexes out of the way. It's drawn with a graphite body, an orange line right round the edge and a black holder, but any colours work. The holder either sticks straight to the bike or screws to a curved adapter for the fork tube.
+An arrow-shaped stylus with an open ring that flexes out of the way. It has an orange line right round the edge, and works in any colours. Some of the pictures here show an earlier graphite version. The holder either sticks straight to the bike or screws to a curved adapter for the fork tube.
 
-![The parts, v4 shown](images/pilen-v4-parts.png)
+![The parts](images/pilen-parts.png)
 
 - **Prints without supports.** Two 45° lips hook over the stylus instead of a roof.
 - **Goes in either way up,** so the ring gap suits either hand.
@@ -79,11 +79,11 @@ Switch rings in SolidCraft's **Configuration Table**.
 
 | Part | File | Lies on | Colour | Weight if solid |
 |---|---|---|---|---|
-| Stylus, ring N or K | `pilen_stylus_N_v5`, `pilen_stylus_K_v5` | Its back | Graphite + orange | 17 g |
+| Stylus, ring N or K | `pilen_stylus_N_v5`, `pilen_stylus_K_v5` | Its back | Body colour + orange | 17 g |
 | Holder | `pilen_holder_v5` | Its tape face | Black | 14 g |
 | Fork adapter | `pilen_fork_adapter_v4` | Its wide end, standing up | Black | 16 g |
 | Core | `pilen_core_v5` | Its flat side | Any, it is hidden | 0.3 g |
-| Ticket clip | `pilen_clip_base_v5`, `pilen_clip_flap_v5` | Its side | Black, and graphite + orange | 1.6 and 3.8 g |
+| Ticket clip | `pilen_clip_base_v5`, `pilen_clip_flap_v5` | Its side | Black, and body colour + orange | 1.6 and 3.8 g |
 | Orange strips, optional | `pilen_strip_v4`, print two. Or `pilen_orange_parts_v5`: two strips and three cores in one job | Front face down | Orange | 0.1 g each |
 | Tip and strip test | `pilen_tip_test_v4`: a short nose, three cores and six strips in one file | As they come | Any | 6 g |
 | Test rings | `pilen_test_ring_N_v4` (1 dot), `pilen_test_ring_K_v4` (2 dots) | Back | Any | 8 g |
@@ -92,12 +92,12 @@ The files already lie the right way. Suggested PETG settings with a 0.4 mm nozzl
 
 ### The orange line
 
-PrusaSlicer pauses the print so you can swap filament. Load graphite first, then:
+PrusaSlicer pauses the print so you can swap filament. Load the body colour first, then:
 
 1. Slice the stylus with 0.2 mm layers.
 2. In the preview, drag the slider on the right to the layer marked **4.00**.
 3. Right-click the **+** beside the slider and choose **Add color change (M600)**. Pick orange.
-4. Drag to the layer marked **6.00** and add a second colour change, back to graphite.
+4. Drag to the layer marked **6.00** and add a second colour change, back to the body colour.
 5. Slice again. The orange should fill the shallow groove round the edge.
 
 At each pause the printer unloads the filament and asks for the next one. A colour change does this by itself. The plain **pause print** option only stops the printer, and leaves the swap to you.
