@@ -57,6 +57,7 @@
 | 2026-12-25 | Hinge pin is a 2.5 x 8 mm screw. The 3 x 20 mm dowel is longer than the clip is wide | Claude (flagged) |
 | 2026-12-25 | The shoulder for the ticket is a ledge on the holder, so the clip stays the same on both sides | Claude (flagged) |
 | 2026-12-25 | Magnets 6 x 3 mm, one in the flap and one in the holder wall | Claude (flagged) |
+| 2026-12-27 | The Pilen is a finished, usable product. The ticket holder and its extras are the road map | Scotty |
 
 ## Still open
 

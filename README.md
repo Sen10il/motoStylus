@@ -2,11 +2,16 @@
 
 **A stylus for using a phone map in thick motorcycle gloves. It clips to the bike, hangs off one finger, and is designed to let go of you the moment it gets in the way.**
 
-![Four stylus concepts, each shown loose and parked in its holder](docs/images/banner.png)
+![The Pilen stylus parked in its holder on a fork tube](docs/images/pilen-v4-fork.png)
 
-These are four possible shapes for the same small object. **C, the karambit, has been chosen**, with an open ring like the one on D:
+**This is now a real product.** The Pilen is printed, and in use on my bike. The files here are the ones it was printed from.
 
-![The chosen design in its holder](docs/images/karambit-v4-fork.png)
+| | |
+|---|---|
+| **Status** | Pilen v4 printed and in use. Pilen v5, with a ticket holder, is ready to print |
+| **Made with** | SolidCraft, open-source parametric CAD |
+| **How** | AI-assisted, with a human in the loop |
+| **Print it** | PETG, no supports. [Print guide](docs/pilen.md#print-it) |
 
 ## Why make one?
 
@@ -14,7 +19,7 @@ Touch screens don't notice thick gloves, and you can't take a glove off at 100 k
 
 So this one hangs on a finger. Pull it from its holder, tap the map, and if you're caught out you just grab the throttle. The stylus stays with you, and you can put it away once things are calm.
 
-It will be 3D printed for two Husqvarna motorcycles, a *Vitpilen* and a *Svartpilen*. Those are Swedish for "white arrow" and "black arrow".
+It's made for two Husqvarna motorcycles, a *Vitpilen* and a *Svartpilen*. Those are Swedish for "white arrow" and "black arrow".
 
 ## The important part: it has to let go
 
@@ -31,7 +36,24 @@ So the ring is being designed to fail, on purpose and in a chosen place.
 
 The tricky bit is the number in the middle: strong enough that it never lets go by accident, weak enough that it always lets go in time. Finding it will take a lot of deliberate breaking. [How the safety features will be tested](docs/safety.md)
 
+## Made with SolidCraft, AI and a human
+
+An AI agent, Claude, worked directly in SolidCraft. It built the sketches and features with SolidCraft's own commands, so every model is a normal parametric design with a full history. You can change a size and it rebuilds.
+
+It wasn't hands-off. I set the brief, made the decisions, spotted mistakes, and **made manual edits to the models myself**. The best example is the tip: once I had the real part, I made its core 0.15 mm thicker to grip better, and that is now the standard size.
+
+| What the AI did | What I did |
+|---|---|
+| Drew the shape studies to scale | Set the brief, and measured my glove and the tip |
+| Built the parts in SolidCraft | Chose the shapes, and sketched ideas on paper |
+| Checked for clashes, overhangs and safe size changes | Found the mistakes the checks missed |
+| Simulated the ring, and wrote the guides | Edited the models by hand, then printed, fitted and used the result |
+
 ## The four shapes
+
+![Four stylus concepts, each shown loose and parked in its holder](docs/images/banner.png)
+
+These were the starting point: four possible shapes for the same small object.
 
 | | The idea | What I like | The catch |
 |---|---|---|---|
@@ -40,17 +62,13 @@ The tricky bit is the number in the middle: strong enough that it never lets go 
 | **[C · Karambit](docs/concepts.md#c--karambit)** | A curved handle in a matching sheath | The best looking, and a great holder | Closed ring, only fits one way round |
 | **[D · Skelett](docs/concepts.md#d--skelett)** | An open frame with a hook for a ring | The open ring slips off if it catches | Could slip off by accident |
 
-The design being built is the curve and holder of C with the open ring of D. The any-angle fit of B didn't make it: a curved stylus only goes in one way round.
+C came first in CAD: its own curve and holder, with the open ring of D. The any-angle fit of B didn't make it, because a curved stylus only goes in one way round.
 
-**A is back too.** The arrow now has its own open ring, prints without any supports, and goes in either way up:
+![The Karambit in its holder](docs/images/karambit-v4-fork.png)
 
-![Pilen in its holder on a fork tube](docs/images/pilen-v4-fork.png)
+**Then A came back, and it's the one I printed.** The arrow now has its own open ring, prints without any supports, and goes in either way up.
 
-Both can stick straight to the bike, or screw to a curved adapter that sits on the fork tube.
-
-**It holds your ticket too.** A small magnetic flap on the side of the Pilen's holder grips a ferry or car-park ticket, and opens with a gloved thumb. The same clip fits either side. [How the ticket clip works](docs/ticket-clip.md)
-
-![The ticket clip: shut, first click, and folded down](docs/images/pilen-v5-clip.png)
+Both designs can stick straight to the bike, or screw to a curved adapter that sits on the fork tube.
 
 **The tip can't wander off.** Bought styluses tend to lose theirs. Here a small printed core sits inside the rubber tip, and one tiny screw pins the tip, the core and the handle together. [How the tip lock works](docs/tip-lock.md)
 
@@ -64,19 +82,34 @@ Almost nothing here is new, which is half the fun.
 - **The curved one borrows from a farm tool.** The [karambit](https://en.wikipedia.org/wiki/Karambit) is a small curved knife usually traced to the Minangkabau people of West Sumatra. It's thought to have started out in the fields, and many have a ring for a finger.
 - **Lizards got to the breakaway part first.** Many can [shed their tail at a built-in weak point](https://pmc.ncbi.nlm.nih.gov/articles/PMC6904483/) when something grabs it. Lose a small part, keep the animal. That's exactly the bargain this ring is meant to make.
 
-## Where it's up to
+## Road map
 
-- [x] Work out what it has to do
-- [x] Draw four shapes to scale
-- [x] Choose a shape: C, with an open ring
-- [x] Model it in CAD
-- [x] Print the first Pilen
-- [ ] Check that the tip still works through a plastic handle and a glove
-- [ ] Print test rings and pull them until they open
-- [ ] Print the ticket clip and the slimmer nose
-- [ ] Try it on a parked bike, then on the road
+**Done**
 
-Everything pictured is a computer drawing. **One Pilen has been printed, and none of the forces have been measured**, so please don't treat any of it as proven safety gear.
+- [x] Work out what it has to do, and draw four shapes to scale
+- [x] Model the Karambit and the Pilen in SolidCraft
+- [x] Print the Pilen, tune the fit of the tip, and use it on the bike
+
+**Designed, next to print**
+
+- [ ] **Magnetic ticket holder** for ferry and car-park tickets. It opens with one gloved hand, and the same part fits either side. [How the ticket holder works](docs/ticket-clip.md)
+- [ ] **Slimmer nose** that tapers down to the tip
+
+![The ticket holder: shut, first click, and folded down](docs/images/pilen-v5-clip.png)
+
+**Then test on the bike**
+
+- [ ] Tune the click and the ticket spring for thin receipt paper
+- [ ] Try tickets with a magnetic stripe
+- [ ] Measure the force that opens the finger ring. [How the safety features will be tested](docs/safety.md)
+
+**Later**
+
+- [ ] A ticket holder that prints in one piece, hinge and springs included
+- [ ] The same ticket holder for the Karambit
+- [ ] More add-ons for the same mount
+
+The force that opens the ring is calculated, not measured yet, so please don't treat it as proven safety gear.
 
 The phone stays in a fixed mount, and the stylus is only for brief taps. [New Zealand's phone rules](https://www.nzta.govt.nz/safety/driving-safely/driver-distraction/using-mobile-phones-while-driving) still apply.
 

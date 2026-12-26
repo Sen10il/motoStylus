@@ -1,6 +1,6 @@
 # Pilen v5: build, print and test
 
-**Status: v4 is printed and works. v5 is modelled and checked in CAD, but not printed yet.** The holding and release forces are still not measured.
+**Status: v4 is printed and in use. v5 is modelled and checked in CAD, but not printed yet.** The holding and release forces are still not measured.
 
 ![Pilen in its holder with the ticket clip](images/pilen-v5-clip.png)
 
@@ -27,11 +27,11 @@ An arrow-shaped stylus with an open ring that flexes out of the way. The body is
 |---|---|---|
 | Stylus | Only for the slimmer nose | The nose tapers. The tip screw sits 3.2 mm from the nose, was 2.8 |
 | Core | Yes, with the new stylus | The screw hole moved, and the pin is 0.15 mm thicker, which gave the best fit on the printed v4 |
-| Holder | Only for the ticket clip | It gains screw holes, magnet pockets and a small ledge on both sides |
+| Holder | Yes, for the new stylus or the ticket clip | It has a narrower stop for the slimmer nose. It also gains screw holes, magnet pockets and a small ledge on both sides |
 | Ticket clip | New | See [the ticket clip](ticket-clip.md) |
 | Fork adapter, orange strips | No | The same as v4 |
 
-Both styluses fit both holders.
+**The v5 stylus needs the v5 holder.** Its nose is narrower, so in a v4 holder it would slip about 0.7 mm past the stop (calculated). A v4 stylus fits the v5 holder.
 
 ## Sizes you can change
 

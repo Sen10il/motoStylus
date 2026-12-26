@@ -1,6 +1,6 @@
 # Safety features
 
-**Status: features 1 to 6 are modelled in [Karambit v3](cad.md) and [Pilen v2](pilen.md). Nothing has been printed or tested.**
+**Status: features 1 to 6 are modelled in the [Karambit](cad.md) and the [Pilen](pilen.md). The Pilen is printed and in use, but none of the forces have been measured.**
 
 The rule behind all of them: the stylus must never get between the rider's hand and the controls.
 
