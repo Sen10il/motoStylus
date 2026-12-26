@@ -4,11 +4,11 @@
 
 ![The Pilen stylus parked in its holder on a fork tube](docs/images/pilen-v4-fork.png)
 
-**This is now a real product.** The Pilen is printed, and in use on my bike. The files here are the ones it was printed from.
+**This is now a real product.** The Pilen is printed, and in use on my bike. The picture is the SolidCraft model. I printed mine in white and orange, and left out the orange strips on the holder.
 
 | | |
 |---|---|
-| **Status** | Pilen v4 printed and in use. Pilen v5, with a ticket holder, is ready to print |
+| **Status** | The Pilen is printed and in use. The next version, with a ticket holder, is ready to print |
 | **Made with** | SolidCraft, open-source parametric CAD |
 | **How** | AI-assisted, with a human in the loop |
 | **Print it** | PETG, no supports. [Print guide](docs/pilen.md#print-it) |

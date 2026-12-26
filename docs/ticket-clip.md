@@ -22,7 +22,7 @@ A small magnetic clip on the side of the holder, for ferry and car-park tickets.
 - **The click spring** is a strip in the base that rides on the cam.
 - **The ticket spring** runs straight, jogs in to touch the paper, then ramps out so the ticket slides under it.
 - **The hinge pin** is a screw. A 3 x 20 mm dowel is longer than the clip is wide (12.8 mm).
-- **The orange line** on the flap covers the slot in the holder. The holder has screw holes at the bottom of that slot, so the orange strip hides the ones you don't use.
+- **The orange line** on the flap covers the slot in the holder. The holder has screw holes at the bottom of that slot, so an orange strip can hide the ones you don't use.
 
 ## What you need
 
@@ -49,10 +49,10 @@ For the orange line on the flap, add two colour changes in PrusaSlicer: orange a
 3. Glue the second magnet into the pocket inside the holder, at the end where the tab will be. Push it out against the wall.
 4. Before the glue sets, check that the flap pulls toward the holder.
 5. Slide the flap onto the base. Drive the hinge screw in from the flap's side until the wobble goes, then back it off a little so the flap turns freely.
-6. Pull out the orange strip on the side where the clip goes. The ridge under the base sits in that slot.
+6. If you fitted orange strips, pull out the one on the side where the clip goes. The ridge under the base sits in that slot.
 7. Fold the flap right down, and drive the other screw through the base into the holder.
 
-**To swap sides:** take out the one mounting screw, turn the clip over, and screw it on the other side. The holder needs a magnet there too, with the same face pointing in. Put the orange strip in the empty slot.
+**To swap sides:** take out the one mounting screw, turn the clip over, and screw it on the other side. The holder needs a magnet there too, with the same face pointing in. If you use the orange strips, put one in the empty slot.
 
 ## Use it
 

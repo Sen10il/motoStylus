@@ -1,10 +1,10 @@
 # Pilen v5: build, print and test
 
-**Status: v4 is printed and in use. v5 is modelled and checked in CAD, but not printed yet.** The holding and release forces are still not measured.
+**Status: the Pilen is printed and in use, in white and orange and without the strips on the holder. v5 is modelled and checked in CAD, but not printed yet.** The holding and release forces are still not measured.
 
 ![Pilen in its holder with the ticket clip](images/pilen-v5-clip.png)
 
-An arrow-shaped stylus with an open ring that flexes out of the way. The body is graphite with an orange line right round the edge. The holder is black, and either sticks straight to the bike or screws to a curved adapter for the fork tube.
+An arrow-shaped stylus with an open ring that flexes out of the way. It's drawn with a graphite body, an orange line right round the edge and a black holder, but any colours work. The holder either sticks straight to the bike or screws to a curved adapter for the fork tube.
 
 ![The parts, v4 shown](images/pilen-v4-parts.png)
 
@@ -14,7 +14,7 @@ An arrow-shaped stylus with an open ring that flexes out of the way. The body is
 - **Stab it in.** The mouth is an open ramp with sloping sides.
 - **New in v5: a [ticket clip](ticket-clip.md)** for the side of the holder, on either side.
 - **New in v5: a slimmer nose.** It tapers down to the silicone tip.
-- **An orange line on the holder.** It lines up with the stripe on the stylus, so the line runs right through. See [the orange strips](#the-orange-strips).
+- **An optional orange line on the holder.** It lines up with the stripe on the stylus, so the line runs right through. See [the orange strips](#the-orange-strips).
 - **The tip is screwed in.** A printed core stiffens the silicone, and a small screw from the side holds it. See [the tip lock](tip-lock.md).
 
 ![Cuts through the stylus, holder and adapter, v4 shown](images/pilen-v4-section.png)
@@ -84,7 +84,7 @@ Switch rings in SolidCraft's **Configuration Table**.
 | Fork adapter | `pilen_fork_adapter_v4` | Its wide end, standing up | Black | 16 g |
 | Core | `pilen_core_v5` | Its flat side | Any, it is hidden | 0.3 g |
 | Ticket clip | `pilen_clip_base_v5`, `pilen_clip_flap_v5` | Its side | Black, and graphite + orange | 1.6 and 3.8 g |
-| Orange strips | `pilen_strip_v4`, print two. Or `pilen_orange_parts_v5`: two strips and three cores in one job | Front face down | Orange | 0.1 g each |
+| Orange strips, optional | `pilen_strip_v4`, print two. Or `pilen_orange_parts_v5`: two strips and three cores in one job | Front face down | Orange | 0.1 g each |
 | Tip and strip test | `pilen_tip_test_v4`: a short nose, three cores and six strips in one file | As they come | Any | 6 g |
 | Test rings | `pilen_test_ring_N_v4` (1 dot), `pilen_test_ring_K_v4` (2 dots) | Back | Any | 8 g |
 
@@ -105,6 +105,8 @@ At each pause the printer unloads the filament and asks for the next one. A colo
 The orange also shows as a thin stripe across the nose. The [cores for the tip can go in the same job](tip-lock.md#in-the-same-job-as-the-stylus).
 
 ## The orange strips
+
+These are only for looks, and you can leave them out. The first printed Pilen has none.
 
 ![The press-fit strip and its pocket](images/pilen-v4-strip.png)
 
