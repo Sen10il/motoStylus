@@ -13,9 +13,22 @@
 | **How** | AI-assisted, with a human in the loop |
 | **Print it** | PETG, no supports. [Print guide](docs/pilen.md#print-it) |
 
+## On the bike
+
+| Pull it out | Put it away | Grab the controls |
+|---|---|---|
+| ![A gloved finger hooks the ring and pulls the stylus out of its holder](docs/images/video-pull-out.webp) | ![A gloved hand slides the stylus back into its holder](docs/images/video-put-away.webp) | ![With the stylus still on the finger, the gloved hand closes round the throttle](docs/images/video-controls.webp) |
+| One gloved finger through the ring, and it comes free | The wide mouth guides it back in | The stylus stays on my finger, and my hand still closes round the throttle |
+
+Filmed with the bike parked.
+
 ## Why make one?
 
 Touch screens don't notice thick gloves, and you can't take a glove off at 100 km/h. A stylus fixes that, until you're holding it and the road does something unexpected. Then you have two bad choices: drop it, or fumble for the throttle with a pen in your hand.
+
+![A gloved hand tries the phone screen, then scrolls and taps it with the stylus](docs/images/video-gloves.webp)
+
+*First with the glove, then with the stylus.*
 
 So this one hangs on a finger. Pull it from its holder, tap the map, and if you're caught out you just grab the throttle. The stylus stays with you, and you can put it away once things are calm.
 
