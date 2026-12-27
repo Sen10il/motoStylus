@@ -17,8 +17,8 @@
 
 | Pull it out | Put it away | Grab the controls |
 |---|---|---|
-| ![A gloved finger hooks the ring and pulls the stylus out of its holder](docs/images/video-pull-out.webp) | ![A gloved hand slides the stylus back into its holder](docs/images/video-put-away.webp) | ![With the stylus still on the finger, the gloved hand closes round the throttle](docs/images/video-controls.webp) |
-| One gloved finger through the ring, and it comes free | The wide mouth guides it back in | The stylus stays on my finger, and my hand still closes round the throttle |
+| <img src="docs/images/video-pull-out.webp" width="260" alt="A gloved finger hooks the ring and pulls the stylus out of its holder"> | <img src="docs/images/video-put-away.webp" width="260" alt="A gloved hand slides the stylus back into its holder"> | <img src="docs/images/video-controls.webp" width="260" alt="With the stylus still on the finger, the gloved hand closes round the throttle"> |
+| One gloved finger through the ring, and it comes free | The wide mouth guides it back in, without careful aiming | The stylus stays on my finger, and my hand still closes round the throttle |
 
 Filmed with the bike parked.
 
