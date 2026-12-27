@@ -2,9 +2,13 @@
 
 **Status: the Pilen is printed and in use, with a white and orange stylus and a black holder and fork adapter. v5 is modelled and checked in CAD, but not printed yet.** The holding and release forces are still not measured.
 
-![Pilen in its holder with the ticket clip](images/pilen-v5-clip.png)
+![The printed Pilen in its holder on the fork](images/pilen-on-bike.jpg)
+
+*v4, printed and fitted.*
 
 An arrow-shaped stylus with an open ring that flexes out of the way. It has an orange line right round the edge, and works in any colours. Some of the pictures here show an earlier graphite version. The holder either sticks straight to the bike or screws to a curved adapter for the fork tube.
+
+![The Pilen model on a fork tube](images/pilen-fork.png)
 
 ![The parts](images/pilen-parts.png)
 
