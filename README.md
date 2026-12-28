@@ -1,18 +1,16 @@
 # Moto Stylus
 
-**A stylus for using a phone map in thick motorcycle gloves. It clips to the bike, hangs off one finger, and is designed to let go of you the moment it gets in the way.**
+**A 3D-printed stylus for tapping a phone map with thick motorcycle gloves on.** It hangs off one finger, so your hand is still free for the controls, and it clicks into a holder on the bike. If it snags, the ring is designed to let go.
+
+**I made it while I was busy with something else.** I connected Claude, an AI agent, to SolidCraft, an open-source CAD program, and sent it a brief. It did the CAD while I got on with other things. I made the decisions, and edited the models by hand. The stylus is now printed, and in use on my bike.
 
 ![From idea to product: a form study, the model open in SolidCraft, and the printed stylus on the bike](docs/images/idea-to-bike.jpg)
 
-**This is now a real product.** The Pilen is printed, and in use on my bike. I printed the stylus in white and orange, and the holder and fork adapter in black.
+| 24 | 4.4 hours | 2.5 hours | 1 |
+|:---:|:---:|:---:|:---:|
+| messages from me | of Claude working by itself | on the printer | complete set printed, now in use |
 
-| | |
-|---|---|
-| **Status** | The Pilen is printed and in use. The next version, with a ticket holder, is ready to print |
-| **Made with** | SolidCraft, open-source parametric CAD |
-| **How** | AI-assisted, with a human in the loop |
-| **Design time** | About half a day of work, from the first concept to a design ready to print, spread over two days |
-| **Print it** | PETG, no supports. [Print guide](docs/pilen.md#print-it) |
+<sub>Messages and Claude's hours are counted from the chat log, from first idea to print-ready design. The print time is approximate, and isn't counted as design time. My own edits are extra.</sub>
 
 ## On the bike
 
@@ -23,15 +21,36 @@
 
 Filmed with the bike parked.
 
+## What it gave me was time
+
+I sent a brief or a correction, did something else, and came back to a model I could open, check and change.
+
+The design took about half a day of work, spread over two days. For most of it, Claude was working and I was busy elsewhere. Then the printer did the same: about 2.5 hours, without me.
+
+## AI-assisted, human in the loop
+
+Claude worked directly in SolidCraft, with SolidCraft's own commands. Every model is a normal parametric design with a full history: change a size and it rebuilds.
+
+It wasn't hands-off. I made the decisions, and **I made manual edits to the models myself**. Once I had the real tip, for example, I made its core 0.15 mm thicker for a better grip. That's now the standard size.
+
+| What Claude did | What I did |
+|---|---|
+| Drew the shape studies to scale | Set the brief, and measured my glove and the tip |
+| Built the parts in SolidCraft | Chose the shapes, and sketched ideas on paper |
+| Checked clashes, overhangs and size changes | Found the mistakes the checks missed |
+| Simulated the ring, and wrote the guides | Edited the models, then printed and fitted the parts |
+
+**Want to print one?** It's PETG with no supports. [Print guide](docs/pilen.md#print-it)
+
 ## Why make one?
 
-Touch screens don't notice thick gloves, and you can't take a glove off at 100 km/h. A stylus fixes that, until you're holding it and the road does something unexpected. Then you have two bad choices: drop it, or fumble for the throttle with a pen in your hand.
+Touch screens don't notice thick gloves, and you can't take a glove off at 100 km/h. A stylus fixes that, until the road does something unexpected and you need that hand back.
 
 ![A gloved hand tries the phone screen, then scrolls and taps it with the stylus](docs/images/video-gloves.webp)
 
 *First with the glove, then with the stylus.*
 
-So this one hangs on a finger. Pull it from its holder, tap the map, and if you're caught out you just grab the throttle. The stylus stays with you, and you can put it away once things are calm.
+So this one hangs on a finger. Pull it from its holder, tap the map, and if you're caught out, just grab the throttle. Put the stylus away once things are calm.
 
 It's made for two Husqvarna motorcycles, a *Vitpilen* and a *Svartpilen*. Those are Swedish for "white arrow" and "black arrow".
 
@@ -39,7 +58,7 @@ It's made for two Husqvarna motorcycles, a *Vitpilen* and a *Svartpilen*. Those 
 
 A ring around your finger is handy right up until the stylus twists and catches on something. Then it's holding your hand back at the exact moment you need the throttle. That could hurt a finger, or cost the second you needed to get the bike back under control.
 
-So the ring is being designed to fail, on purpose and in a chosen place.
+So the ring is designed to give way, on purpose and in a chosen place.
 
 ![Three steps: the ring holds a gloved finger, a thin spot bends when it snags, and the finger comes free](docs/images/release-ring.png)
 
@@ -49,19 +68,6 @@ So the ring is being designed to fail, on purpose and in a chosen place.
 - **It gives way in a planned spot.** A thin section bends under a hard pull, opens the gap and frees your finger. Normal use shouldn't set it off.
 
 The tricky bit is the number in the middle: strong enough that it never lets go by accident, weak enough that it always lets go in time. Finding it will take a lot of deliberate breaking. [How the safety features will be tested](docs/safety.md)
-
-## Made with SolidCraft, AI and a human
-
-An AI agent, Claude, worked directly in SolidCraft. It built the sketches and features with SolidCraft's own commands, so every model is a normal parametric design with a full history. You can change a size and it rebuilds.
-
-It wasn't hands-off. I set the brief, made the decisions, spotted mistakes, and **made manual edits to the models myself**. The best example is the tip: once I had the real part, I made its core 0.15 mm thicker to grip better, and that is now the standard size.
-
-| What the AI did | What I did |
-|---|---|
-| Drew the shape studies to scale | Set the brief, and measured my glove and the tip |
-| Built the parts in SolidCraft | Chose the shapes, and sketched ideas on paper |
-| Checked for clashes, overhangs and safe size changes | Found the mistakes the checks missed |
-| Simulated the ring, and wrote the guides | Edited the models by hand, then printed, fitted and used the result |
 
 ## The four shapes
 

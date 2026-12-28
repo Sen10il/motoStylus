@@ -87,7 +87,7 @@ def release():
     for i,(a,b) in enumerate(T):
         x=i*690; im.paste(Image.open(f'{O}r{i+1}.ppm'),(x,0)); d.text((x+24,800),str(i+1),font=HB(84),fill=YEL); d.text((x+78,814),a,font=f,fill=INK); wrap(d,x+26,908,b,B(40),590,MUT)
         if i: d.line([(x-25,40),(x-25,1080)],fill=LINE,width=2)
-    d.text((26,1050),'Drawn, not built or tested yet.',font=B(32),fill=MUT)
+    d.text((26,1050),'The release force is not tested yet.',font=B(32),fill=MUT)
     im.save(O+'release-ring.png',optimize=True)
 if __name__=='__main__':
     for i in range(4): sheet(i)

@@ -92,6 +92,8 @@ Switch rings in SolidCraft's **Configuration Table**.
 | Tip and strip test | `pilen_tip_test_v4`: a short nose, three cores and six strips in one file | As they come | Any | 6 g |
 | Test rings | `pilen_test_ring_N_v4` (1 dot), `pilen_test_ring_K_v4` (2 dots) | Back | Any | 8 g |
 
+**Print time:** my complete set, one stylus, holder and fork adapter, took about 2.5 hours in total.
+
 The files already lie the right way. Suggested PETG settings with a 0.4 mm nozzle: 0.2 mm layers, 5 perimeters, 100% infill, **supports off**. Add a 5 mm brim to the fork adapter, because it stands 62 mm tall.
 
 ### The orange line
