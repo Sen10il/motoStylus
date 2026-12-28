@@ -1,6 +1,6 @@
 # The tip lock: a printed core and one small screw
 
-**Status: printed on the Pilen v4, where it fits well.** Pull strength and screen contact are not measured. The Karambit version is not printed yet.
+**Status: printed on the Pilen, where it fits well.** Pull strength and screen contact are not measured. The Karambit version is not printed yet.
 
 ![Cut through the tip lock](images/tip-lock.png)
 

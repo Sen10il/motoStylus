@@ -4,7 +4,7 @@
 
 ![The printed Pilen in its holder on the fork](images/pilen-on-bike.jpg)
 
-*v4, printed and fitted.*
+*The printed Pilen. The holder on this one has no slots for the orange strips.*
 
 An arrow-shaped stylus with an open ring that flexes out of the way. It has an orange line right round the edge, and works in any colours. Some of the pictures here show an earlier graphite version. The holder either sticks straight to the bike or screws to a curved adapter for the fork tube.
 
@@ -30,7 +30,7 @@ An arrow-shaped stylus with an open ring that flexes out of the way. It has an o
 | Part | Print it again? | Why |
 |---|---|---|
 | Stylus | Only for the slimmer nose | The nose tapers. The tip screw sits 3.2 mm from the nose, was 2.8 |
-| Core | Yes, with the new stylus | The screw hole moved, and the pin is 0.15 mm thicker, which gave the best fit on the printed v4 |
+| Core | Yes, with the new stylus | The screw hole moved, and the pin is 0.15 mm thicker, which gave the best fit on the printed one |
 | Holder | Yes, for the new stylus or the ticket clip | It has a narrower stop for the slimmer nose. It also gains screw holes, magnet pockets and a small ledge on both sides |
 | Ticket clip | New | See [the ticket clip](ticket-clip.md) |
 | Fork adapter, orange strips | No | The same as v4 |
