@@ -11,6 +11,7 @@
 | **Status** | The Pilen is printed and in use. The next version, with a ticket holder, is ready to print |
 | **Made with** | SolidCraft, open-source parametric CAD |
 | **How** | AI-assisted, with a human in the loop |
+| **Design time** | About half a day of work, from the first concept to a design ready to print, spread over two days |
 | **Print it** | PETG, no supports. [Print guide](docs/pilen.md#print-it) |
 
 ## On the bike
