@@ -2,6 +2,10 @@
 
 **A 3D-printed stylus for tapping a phone map with thick motorcycle gloves on.** It hangs off one finger, so your hand is still free for the controls, and it clicks into a holder on the bike. If it snags, the ring is designed to let go.
 
+![A gloved finger gets no response from a phone screen, then the stylus scrolls, opens the music player and skips a track](docs/images/video-in-use.webp)
+
+*The glove gets no response. The stylus scrolls, taps and skips a track.*
+
 **I made it while I was busy with something else.** I connected Claude, an AI agent, to SolidCraft, an open-source CAD program, and sent it a brief. It did the CAD while I got on with other things. I made the decisions, and edited the models by hand. The stylus is now printed, and in use on my bike.
 
 ![From idea to product: a form study, the model open in SolidCraft, and the printed stylus on the bike](docs/images/idea-to-bike.jpg)
@@ -48,7 +52,7 @@ Touch screens don't notice thick gloves, and you can't take a glove off at 100 k
 
 ![A gloved hand tries the phone screen, then scrolls and taps it with the stylus](docs/images/video-gloves.webp)
 
-*First with the glove, then with the stylus.*
+*The longer clip: first with the glove, then with the stylus.*
 
 So this one hangs on a finger. Pull it from its holder, tap the map, and if you're caught out, just grab the throttle. Put the stylus away once things are calm.
 
