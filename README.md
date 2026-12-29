@@ -14,16 +14,12 @@
 |:---:|:---:|:---:|:---:|
 | messages from me | of Claude working by itself | on the printer | complete set printed, now in use |
 
-<sub>Messages and Claude's hours are counted from the chat log, from first idea to print-ready design. The print time is approximate, and isn't counted as design time. My own edits are extra.</sub>
-
 ## On the bike
 
 | Pull it out | Put it away | Grab the controls |
 |---|---|---|
 | <img src="docs/images/video-pull-out.webp" width="260" alt="A gloved finger hooks the ring and pulls the stylus out of its holder"> | <img src="docs/images/video-put-away.webp" width="260" alt="A gloved hand slides the stylus back into its holder"> | <img src="docs/images/video-controls.webp" width="260" alt="With the stylus still on the finger, the gloved hand closes round the throttle"> |
-| One gloved finger through the ring, and it comes free | The wide mouth guides it back in, without careful aiming | The stylus stays on my finger, and my hand still closes round the throttle |
-
-Filmed with the bike parked.
+| One gloved finger through the ring, and it comes free | | The stylus stays on my finger, and my hand still closes round the throttle |
 
 ## What it gave me was time
 
