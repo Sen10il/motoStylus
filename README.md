@@ -16,10 +16,18 @@
 
 ## On the bike
 
-| Pull it out | Put it away | Grab the controls |
-|---|---|---|
-| <img src="docs/images/video-pull-out.webp" width="260" alt="A gloved finger hooks the ring and pulls the stylus out of its holder"> | <img src="docs/images/video-put-away.webp" width="260" alt="A gloved hand slides the stylus back into its holder"> | <img src="docs/images/video-controls.webp" width="260" alt="With the stylus still on the finger, the gloved hand closes round the throttle"> |
-| One gloved finger through the ring, and it comes free | | The stylus stays on my finger, and my hand still closes round the throttle |
+<table>
+<tr>
+<th width="33%">Pull it out</th>
+<th width="33%">Put it away</th>
+<th width="33%">Grab the controls</th>
+</tr>
+<tr>
+<td width="33%" valign="top"><img src="docs/images/video-pull-out.webp" width="100%" alt="A gloved finger hooks the ring and pulls the stylus out of its holder"><br>One gloved finger through the ring, and it comes free</td>
+<td width="33%" valign="top"><img src="docs/images/video-put-away.webp" width="100%" alt="A gloved hand slides the stylus back into its holder"></td>
+<td width="33%" valign="top"><img src="docs/images/video-controls.webp" width="100%" alt="With the stylus still on the finger, the gloved hand closes round the throttle"><br>The stylus stays on my finger, and my hand still closes round the throttle</td>
+</tr>
+</table>
 
 ## What it gave me was time
 
